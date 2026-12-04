@@ -27,20 +27,29 @@
     f.style.objectPosition = (slide.querySelector(".slide__media").style.getPropertyValue("--foco") || "50% 50%").trim();
     camada.appendChild(f);
     fotos[id] = { img: f, faixa: slide.hasAttribute("data-landing-faixa") };
+    // 60.º Aniversário: o selo aparece a branco no mesmo sítio onde está dentro da página
+    if (id === "60-aniversario") {
+      var selo = document.createElement("img");
+      selo.className = "hero-troca__selo";
+      selo.src = "assets/img/60-anos/selo-60.svg";
+      selo.alt = "";
+      camada.appendChild(selo);
+      fotos[id].selo = selo;
+    }
   });
 
   var aAbrir = false, saida;
   function mostra(id) {
     if (aAbrir || !fotos[id]) return;
     clearTimeout(saida);
-    Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.toggle("ativa", k === id); });
+    Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.toggle("ativa", k === id); if (fotos[k].selo) fotos[k].selo.classList.toggle("ativa", k === id); });
     html.classList.add("a-escolher");
   }
   function esconde() {
     if (aAbrir) return;
     // pequena espera: ao passar de uma categoria para a seguinte não pisca o vídeo
     saida = setTimeout(function () {
-      Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.remove("ativa"); });
+      Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.remove("ativa"); if (fotos[k].selo) fotos[k].selo.classList.remove("ativa"); });
       html.classList.remove("a-escolher");
     }, 120);
   }
@@ -73,14 +82,26 @@
       faixa.animate([{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 700, delay: 250, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
       espera = 1100;
     }
+    // 60.º Aniversário: a foto dá lugar ao fundo claro e o selo passa de branco a escuro, sem sair do sítio
+    if (fotos[id].selo) {
+      var fundo = document.createElement("div");
+      fundo.className = "hero-troca__fundo";
+      camada.insertBefore(fundo, fotos[id].selo);
+      void fundo.offsetWidth;
+      html.classList.add("a-entrar-60");
+      // a página abre com o topo já no lugar (sem animações de entrada lentas)
+      try { sessionStorage.setItem("vl-transicao", "revista"); } catch (err) {}
+      espera = 650;
+    }
     setTimeout(function () { location.href = url; }, espera);
   }, true);
 
   window.addEventListener("pageshow", function (e) {
     if (!e.persisted) return;
     aAbrir = false;
-    html.classList.remove("a-entrar", "a-escolher");
-    Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.remove("ativa"); });
+    html.classList.remove("a-entrar", "a-escolher", "a-entrar-60");
+    document.querySelectorAll(".hero-troca__fundo").forEach(function (f) { f.remove(); });
+    Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.remove("ativa"); if (fotos[k].selo) fotos[k].selo.classList.remove("ativa"); });
     document.querySelectorAll(".faixa-teste").forEach(function (f) { f.remove(); });
   });
 })();

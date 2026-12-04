@@ -28,15 +28,18 @@
     voltar.setAttribute("aria-label", "Voltar à página anterior");
     voltar.innerHTML = '<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H1.5M6.5 1L1.5 6l5 5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Voltar</span>';
     esquerda.appendChild(voltar);
+    // Voltar sobe um nível na hierarquia do site (nunca segue o histórico do browser):
+    // subpágina → página-mãe (último elo do caminho do menu lateral) → … → página principal da categoria → Home
     voltar.addEventListener("click", function () {
-      var ref = document.referrer;
-      if (ref && ref.indexOf(location.origin) === 0 && ref.split("#")[0] !== location.href.split("#")[0] && history.length > 1) {
-        history.back();
-        return;
-      }
-      var cat = document.querySelector(".painel__menu > ul > .painel__item.no-caminho a");
       var aqui = location.pathname.split("/").pop() || "index.html";
-      var destino = cat ? cat.getAttribute("href") : "";
+      var elos = document.querySelectorAll(".painel__caminho a[href]");
+      var destino = elos.length ? elos[elos.length - 1].getAttribute("href") : "index.html";
+      // páginas do processo de reserva (não estão no menu lateral): voltam ao passo anterior
+      if (/^tarifas-/.test(aqui)) destino = "reservas.html";
+      else if (/^checkout-/.test(aqui)) destino = aqui.replace(/^checkout-/, "tarifas-");
+      else if (aqui === "reserva-restaurante.html") destino = "gastronomia.html";
+      else if (aqui === "etiqueta-spa.html") destino = "wellness.html";
+      else if (aqui === "experiencia-biologo-astronomia.html") destino = "experiencias.html";
       if (!destino || destino.split("#")[0] === aqui) destino = "index.html";
       location.href = destino;
     });
@@ -1389,9 +1392,9 @@
   var filtro = document.querySelector(".historias-filtro");
   if (!comp || !res || !filtro) return;
   filtro.addEventListener("click", function (ev) {
-    var b = ev.target.closest("button[data-filtro]");
+    var b = ev.target.closest("button[data-tema-filtro]");
     if (!b) return;
-    var tema = b.getAttribute("data-filtro");
+    var tema = b.getAttribute("data-tema-filtro");
     filtro.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
     res.innerHTML = "";
     if (tema === "todas") { res.hidden = true; comp.hidden = false; return; }

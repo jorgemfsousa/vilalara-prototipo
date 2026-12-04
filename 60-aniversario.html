@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://use.typekit.net/ozg0foo.css"><!-- Adobe Fonts: Fact VF (projeto "Vilalara site prototipo Fact") -->
 <link rel="stylesheet" href="assets/css/tokens.css?v=20261203f">
 <link rel="stylesheet" href="assets/css/base.css?v=20261203f">
-<link rel="stylesheet" href="assets/css/blocos.css?v=20261203o">
+<link rel="stylesheet" href="assets/css/blocos.css?v=20261205d">
 <script>/* chegada pela transição da home (revista) */try{if(sessionStorage.getItem("vl-transicao")==="revista"){document.documentElement.classList.add("chegada-revista");sessionStorage.removeItem("vl-transicao");}}catch(e){}</script>
 </head>
 <body>
@@ -58,7 +58,7 @@
   <header class="revista-topo revista-topo--60" id="apresentacao">
     <h1 class="sr-only">60 anos de&nbsp;Vilalara</h1>
     <img class="revista-topo__selo revista-topo__selo--grande" src="assets/img/60-anos/selo-60.svg" alt="Grand Hotel Algarve, 60 anos, fundado em 1966" width="155" height="156">
-    <p class="revista-topo__texto">Desde&nbsp;1966, o&nbsp;Vilalara recebe quem procura o&nbsp;Algarve mais sereno, entre&nbsp;jardins debruçados sobre&nbsp;o&nbsp;mar e&nbsp;a&nbsp;Praia das&nbsp;Gaivotas. Em&nbsp;2026 celebramos sessenta anos com&nbsp;um&nbsp;ano marcado pela&nbsp;gastronomia, pelo&nbsp;<span class="sem-quebra">bem-estar</span>, pela&nbsp;cultura e&nbsp;pelo&nbsp;património que&nbsp;nos&nbsp;definem.</p>
+    <p class="revista-topo__texto"><span>Desde&nbsp;1966, o&nbsp;Vilalara recebe quem procura o&nbsp;Algarve mais sereno, entre jardins debruçados sobre o&nbsp;mar e&nbsp;a&nbsp;Praia das&nbsp;Gaivotas.</span> <span>Em&nbsp;2026 celebramos sessenta anos com um&nbsp;ano dedicado à&nbsp;gastronomia, ao&nbsp;<span class="sem-quebra">bem-estar</span>, à&nbsp;cultura e&nbsp;ao&nbsp;património que&nbsp;nos&nbsp;definem.</span></p>
   </header>
   <!-- /BLOCO: revista-topo -->
 
@@ -75,7 +75,7 @@
           <p class="rv__resumo">Começou às&nbsp;18h33, quase sem&nbsp;se&nbsp;notar, uma&nbsp;pequena dentada na&nbsp;orla do&nbsp;sol. Às&nbsp;19h30, noventa e&nbsp;três por&nbsp;cento tinham desaparecido atrás da&nbsp;lua, e&nbsp;o&nbsp;Algarve mergulhou numa&nbsp;luz que&nbsp;nenhum de&nbsp;nós sabia bem nomear, nem&nbsp;crepúsculo, nem&nbsp;sombra, mais fresca e&nbsp;mais estranha do&nbsp;que&nbsp;ambos.</p>
         </div>
       </div>
-      <figure class="rv__foto"><img src="assets/img/60-anos/eclipse-oculos.jpg" alt="Óculos de eclipse com o selo dos 60 anos do Vilalara, sobre a relva" loading="lazy"></figure>
+      <figure class="rv__foto"><img src="assets/img/60-anos/eclipse-oculos.jpg?v=2" alt="Casal de óculos de eclipse com o selo dos 60 anos a olhar para o céu ao fim da tarde, nos jardins do Vilalara" loading="lazy"></figure>
     </article>
     </section>
 
@@ -122,17 +122,6 @@
       </div>
     </section>
 
-    <section class="rv-faixa">
-    <article class="rv rv--faixa">
-      <figure class="rv__foto"><img src="assets/img/60-anos/atlantico-pacifico.jpg" alt="Jantar a quatro mãos no Coral" loading="lazy"></figure>
-      <div class="rv__texto">
-        <h3 class="rv__titulo">O&nbsp;Atlântico <span class="sem-quebra">encontra-se</span> com&nbsp;o&nbsp;Pacífico</h3>
-        <p class="rv__etiqueta rv__quando">11 de&nbsp;julho · Coral</p>
-        <p class="rv__resumo">O&nbsp;Coral (Guia MICHELIN) recebeu o&nbsp;chef Sebastião Coutinho, do&nbsp;Kabuki (uma&nbsp;estrela MICHELIN), para&nbsp;um&nbsp;jantar a&nbsp;quatro mãos partilhado por&nbsp;apenas vinte convidados. Duas filosofias, uma&nbsp;mesa, o&nbsp;mesmo respeito pelo&nbsp;ingrediente.</p>
-      </div>
-    </article>
-    </section>
-
     <section class="rv-capa rv-capa--inverso rv-capa--com-chefs" id="sabores">
     <article class="rv rv--capa">
       <div class="rv__texto">
@@ -141,45 +130,50 @@
           <h3 class="rv__titulo">Uma&nbsp;semana de&nbsp;sabores</h3>
           <p class="rv__resumo">Sessenta anos de&nbsp;Vilalara, celebrados à&nbsp;mesa. Os&nbsp;Vilalara Chronicle Dinners fecharam a&nbsp;temporada com&nbsp;quatro noites e&nbsp;quatro chefs convidados, cada um&nbsp;a&nbsp;cozinhar a&nbsp;quatro mãos com&nbsp;os&nbsp;nossos.</p>
         </div>
+        <ul class="rv__chefs" aria-label="Os quatro chefs convidados">
+          <li><img src="assets/img/60-anos/chef-atlantico.jpg" alt="Chef João Viegas na sala" loading="lazy"><strong>João&nbsp;Viegas</strong><span>Coral · 4 set</span>
+          <li><img src="assets/img/60-anos/chef-fogo.jpg" alt="Chef Alexandre Silva com um machado, junto a uma pilha de lenha" loading="lazy"><strong>Alexandre&nbsp;Silva</strong><span>Raízes · 5 set</span>
+          <li><img src="assets/img/60-anos/chef-mediterraneo.jpg" alt="Chef Stefano Bulla na cozinha" loading="lazy"><strong>Stefano&nbsp;Bulla</strong><span>Trattoria · 7 set</span>
+          <li><img src="assets/img/60-anos/chef-algarve.jpg" alt="Chef Louis Anjos sob as luzes do passe da cozinha" loading="lazy"><strong>Louis&nbsp;Anjos</strong><span>Praça das&nbsp;Rosas · 8 set</span>
+        </ul>
       </div>
       <figure class="rv__foto"><img src="assets/img/60-anos/sabores.jpg" alt="Mesa posta ao ar livre no Algarve" loading="lazy"></figure>
     </article>
-      <ul class="rv__chefs" aria-label="Os quatro chefs convidados">
-        <li><img src="assets/img/60-anos/chef-atlantico.jpg" alt="Chef João Viegas na sala" loading="lazy"><strong>Coral, com&nbsp;João&nbsp;Viegas</strong><span>4 set · Atlântico</span>
-        <li><img src="assets/img/60-anos/chef-fogo.jpg" alt="Chef Alexandre Silva com um machado, junto a uma pilha de lenha" loading="lazy"><strong>Raízes, com&nbsp;Alexandre&nbsp;Silva</strong><span>5 set · Fogo</span>
-        <li><img src="assets/img/60-anos/chef-mediterraneo.jpg" alt="Chef Stefano Bulla na cozinha" loading="lazy"><strong>Trattoria Pantaleone, com&nbsp;Stefano&nbsp;Bulla</strong><span>7 set · Mediterrâneo</span>
-        <li><img src="assets/img/60-anos/chef-algarve.jpg" alt="Chef Louis Anjos sob as luzes do passe da cozinha" loading="lazy"><strong>Praça das&nbsp;Rosas, com&nbsp;Louis&nbsp;Anjos</strong><span>8 set · Algarve</span>
-      </ul>
     </section>
 
-    <section class="rv-imersiva" id="thalasso-legacy">
-    <article class="rv rv--imersiva">
+    <section class="rv-grelha rv-grelha--par" id="thalasso-legacy">
+      <div class="rv-grelha__corpo">
+        <div class="rv-grelha__col rv-grelha__col--a">
+    <article class="rv rv--g-pequeno">
+      <figure class="rv__foto"><img src="assets/img/60-anos/atlantico-pacifico.jpg" alt="Jantar a quatro mãos no Coral" loading="lazy"></figure>
+      <div class="rv__texto">
+        <h3 class="rv__titulo">O&nbsp;Atlântico <span class="sem-quebra">encontra-se</span> com&nbsp;o&nbsp;Pacífico</h3>
+        <p class="rv__etiqueta rv__quando">11 de&nbsp;julho · Coral</p>
+        <p class="rv__resumo">O&nbsp;Coral (Guia MICHELIN) recebeu o&nbsp;chef Sebastião Coutinho, do&nbsp;Kabuki (uma&nbsp;estrela MICHELIN), para&nbsp;um&nbsp;jantar a&nbsp;quatro mãos partilhado por&nbsp;apenas vinte convidados. Duas filosofias, uma&nbsp;mesa, o&nbsp;mesmo respeito pelo&nbsp;ingrediente.</p>
+      </div>
+    </article>
+        </div>
+        <div class="rv-grelha__col rv-grelha__col--b">
+    <article class="rv rv--g-alto">
       <figure class="rv__foto"><img src="assets/img/60-anos/thalasso.jpg" alt="Hóspede a flutuar na piscina de talassoterapia durante uma sessão de cura sonora, com duas taças sobre a água" loading="lazy"></figure>
       <div class="rv__texto">
-        <p class="rv__topo"><span class="rv__quando">21 a&nbsp;28 de&nbsp;setembro, Wellness&nbsp;Club</span><span class="rv__data">Setembro 2026</span></p>
         <h3 class="rv__titulo">Thalassotherapy Legacy Week</h3>
-        <p class="rv__frase intro__script">O&nbsp;Atlântico sempre foi o&nbsp;tratamento.</p>
+        <p class="rv__etiqueta rv__quando">21 a&nbsp;28 de&nbsp;setembro · Wellness&nbsp;Club</p>
         <p class="rv__resumo">Uma&nbsp;semana dedicada ao&nbsp;que&nbsp;Vilalara pratica discretamente há seis décadas, a&nbsp;arte de&nbsp;devolver o&nbsp;equilíbrio à&nbsp;<span class="sem-quebra">beira-mar</span>. Tratamentos exclusivos e&nbsp;rituais de&nbsp;<span class="sem-quebra">bem-estar</span>, herdeiros da&nbsp;tradição de&nbsp;talassoterapia que&nbsp;define este lugar desde&nbsp;a&nbsp;origem.</p>
-        <dl class="caracteristicas rv__dados">
-          <div><dt>Programa</dt><dd>Vinte e&nbsp;cinco aulas de&nbsp;grupo, vinte e&nbsp;quatro sessões privadas, três workshops</dd></div>
-          <div><dt>Em&nbsp;residência</dt><dd>Gudrun Docherty · João Palma · Dr. João Pestana</dd></div>
-        </dl>
       </div>
     </article>
-    </section>
-
-    <section class="rv-capa" id="martina-hingis">
-    <article class="rv rv--capa">
+        </div>
+        <div class="rv-grelha__col rv-grelha__col--c" id="martina-hingis">
+    <article class="rv rv--g-alto">
+      <figure class="rv__foto"><img src="assets/img/60-anos/martina-rede.jpg" alt="Martina Hingis de pé junto à rede, com a raquete, no Racket Club" loading="lazy"></figure>
       <div class="rv__texto">
-        <p class="rv__topo"><span class="rv__quando">5 a&nbsp;7 de&nbsp;outubro, Racket&nbsp;Club</span><span class="rv__data">Outubro 2026</span></p>
-        <div class="rv__capa-fundo">
-          <h3 class="rv__titulo">Martina Hingis no&nbsp;Vilalara</h3>
-          <p class="rv__resumo">A&nbsp;antiga número 1 mundial Martina Hingis passou três dias no&nbsp;Vilalara, com&nbsp;nove sessões privadas de&nbsp;trinta minutos nos&nbsp;nossos courts e&nbsp;um&nbsp;Meet &amp;&nbsp;Greet, em&nbsp;colaboração com&nbsp;a&nbsp;LUX Tennis.</p>
-          <p class="rv__resumo">Foi número 1 mundial aos&nbsp;dezasseis anos, venceu 25 títulos do&nbsp;Grand Slam em&nbsp;singulares, pares e&nbsp;pares mistos, e&nbsp;entrou para&nbsp;o&nbsp;International Tennis Hall of&nbsp;Fame em&nbsp;2013.</p>
+        <h3 class="rv__titulo">Martina Hingis no&nbsp;Vilalara</h3>
+        <p class="rv__etiqueta rv__quando">5 a&nbsp;7 de&nbsp;outubro · Racket&nbsp;Club</p>
+        <p class="rv__resumo">A&nbsp;antiga número 1 mundial Martina Hingis passou três dias no&nbsp;Vilalara, com&nbsp;nove sessões privadas de&nbsp;trinta minutos nos&nbsp;nossos courts e&nbsp;um&nbsp;Meet &amp;&nbsp;Greet, em&nbsp;colaboração com&nbsp;a&nbsp;LUX Tennis.</p>
+      </div>
+    </article>
         </div>
       </div>
-      <figure class="rv__foto"><img src="assets/img/60-anos/martina-rede.jpg" alt="Martina Hingis de pé junto à rede, com a raquete, no Racket Club" loading="lazy"></figure>
-    </article>
     </section>
 
 
@@ -384,7 +378,7 @@
   </li>
   <li class="painel__item"><a href="occasions.html" data-categoria="occasions">Occasions</a></li>
   <li class="painel__item no-caminho"><a href="60-aniversario.html" data-categoria="60-aniversario" aria-current="page">60.º Aniversário</a></li>
-  <li class="painel__item"><a href="historias.html" data-categoria="historias">Histórias</a></li>
+  <li class="painel__item"><a href="historias.html" data-categoria="historias">Journal</a></li>
   <li class="painel__item"><a href="explorar.html" data-categoria="explorar">Descobrir hotel</a></li>
   </ul>
   </div>
@@ -392,6 +386,6 @@
 </nav>
 <!-- /BLOCO: painel-menu -->
 
-<script src="assets/js/site.js?v=20261203m"></script>
+<script src="assets/js/site.js?v=20261204c"></script>
 </body>
 </html>

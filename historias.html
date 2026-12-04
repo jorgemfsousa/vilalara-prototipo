@@ -4,13 +4,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Histórias · Vilalara</title>
+<title>Journal · Vilalara</title>
 <link rel="stylesheet" href="assets/css/fontes-google.css?v=1">
 <link rel="stylesheet" href="https://use.typekit.net/oav4umc.css"><!-- Adobe Fonts: Optima nova + Richmond Display (projeto "Vilalara site prototipo") -->
 <link rel="stylesheet" href="https://use.typekit.net/ozg0foo.css"><!-- Adobe Fonts: Fact VF (projeto "Vilalara site prototipo Fact") -->
 <link rel="stylesheet" href="assets/css/tokens.css?v=20261203f">
 <link rel="stylesheet" href="assets/css/base.css?v=20261203f">
-<link rel="stylesheet" href="assets/css/blocos.css?v=20261203o">
+<link rel="stylesheet" href="assets/css/blocos.css?v=20261205d">
 <script>/* chegada pela transição da home (revista) */try{if(sessionStorage.getItem("vl-transicao")==="revista"){document.documentElement.classList.add("chegada-revista");sessionStorage.removeItem("vl-transicao");}}catch(e){}</script>
 </head>
 <body>
@@ -54,17 +54,20 @@
 
   <!-- BLOCO: revista-topo (título grande ao centro + filtro por tema) -->
   <header class="revista-topo">
-    <h1 class="revista-topo__titulo">Histórias<span class="intro__script">do&nbsp;Algarve</span></h1>
+    <h1 class="revista-topo__titulo">Journal<span class="intro__script">do&nbsp;Algarve</span></h1>
     <p class="revista-topo__texto">Cultura, sabores, natureza e&nbsp;os&nbsp;acontecimentos que&nbsp;marcam cada estação. Ideias para&nbsp;as&nbsp;férias, contadas por&nbsp;quem vive aqui o&nbsp;ano inteiro.</p>
-    <nav class="historias-filtro" aria-label="Temas">
-      <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
-      <button type="button" data-filtro="cultura" aria-pressed="false">Cultura</button>
-      <button type="button" data-filtro="sabores" aria-pressed="false">Sabores</button>
-      <button type="button" data-filtro="natureza" aria-pressed="false">Mar &amp;&nbsp;Natureza</button>
-      <button type="button" data-filtro="agenda" aria-pressed="false">Agenda</button>
-    </nav>
   </header>
   <!-- /BLOCO: revista-topo -->
+
+  <!-- BLOCO: journal-menu (categorias do conteúdo, no estilo da barra "vantagens" das Reservas) -->
+  <nav class="vantagens journal-menu historias-filtro" aria-label="Categorias do Journal">
+    <ul>
+      <li><button type="button" data-tema-filtro="todas" aria-pressed="true">Todas</button></li>
+      <li><button type="button" data-tema-filtro="cultura" aria-pressed="false">Cultura</button></li>
+      <li><button type="button" data-tema-filtro="sabores" aria-pressed="false">Sabores</button></li>
+      <li><button type="button" data-tema-filtro="natureza" aria-pressed="false">Mar e&nbsp;natureza</button></li>
+    </ul>
+  </nav>
 
   <!-- BLOCO: revista (composição editorial, inspirada nos "journals" de hotel)
        1. destaque (foto larga + título grande ao centro)
@@ -75,16 +78,35 @@
        Cada <article class="rv"> tem data-tema; o filtro mostra só os desse tema numa grelha simples. -->
   <div class="revista__composicao" data-revista>
 
-    <section class="rv-capa">
-    <article class="rv rv--capa" data-tema="cultura">
+    <section class="rv-capa rv-capa--inverso">
+    <article class="rv rv--capa" data-tema="sabores">
       <div class="rv__texto">
-        <p class="rv__topo"><span class="rv__etiqueta">Cultura</span><span class="rv__data">Novembro 2026</span></p>
+        <p class="rv__topo"><span class="rv__etiqueta">Sabores</span><span class="rv__data">Novembro 2026</span></p>
         <div class="rv__capa-fundo">
-          <h3 class="rv__titulo"><a href="historia-silves.html">Silves</a></h3>
-          <p class="rv__resumo">Antiga capital do&nbsp;Algarve islâmico, Silves sobe a&nbsp;encosta até&nbsp;ao&nbsp;castelo de&nbsp;grés vermelho, sobre&nbsp;o&nbsp;rio&nbsp;Arade.</p>
+          <h3 class="rv__titulo"><a href="historia-off-the-table.html">Off The&nbsp;Table</a></h3>
+          <p class="rv__resumo">O&nbsp;Vilalara é&nbsp;o&nbsp;primeiro hotel em&nbsp;Portugal a&nbsp;juntar-se ao&nbsp;movimento que&nbsp;retira o&nbsp;salmão de&nbsp;aquacultura das&nbsp;cartas.</p>
         </div>
       </div>
+      <a class="rv__foto" href="historia-off-the-table.html" tabindex="-1" aria-hidden="true" style="--foco: 50% 85%"><img src="assets/img/historias/off-the-table.jpg" alt="Prato de peixe e um copo de vinho branco numa mesa do Coral, com o mar ao fundo" loading="lazy"></a>
+    </article>
+    </section>
+
+    <section class="rv-faixa rv-faixa--par">
+    <article class="rv rv--larga" data-tema="sabores">
+      <a class="rv__foto" href="historia-onde-comer-algarve.html" tabindex="-1" aria-hidden="true"><img src="assets/img/historias/guia-restaurantes.jpg" alt="Sala do restaurante Austa, com mesas de madeira e luz da tarde" loading="lazy"></a>
+      <div class="rv__texto">
+        <p class="rv__etiqueta">Sabores</p>
+        <h3 class="rv__titulo"><a href="historia-onde-comer-algarve.html">Onde comer no&nbsp;Algarve</a></h3>
+        <p class="rv__resumo">O&nbsp;nosso guia de&nbsp;restaurantes, das&nbsp;estrelas MICHELIN às&nbsp;tascas de&nbsp;sempre, escolhido por&nbsp;quem vive aqui.</p>
+      </div>
+    </article>
+    <article class="rv rv--larga" data-tema="cultura">
       <a class="rv__foto" href="historia-silves.html" tabindex="-1" aria-hidden="true"><img src="assets/img/historias/algarve/silves.jpg?v=s1" alt="Rua inclinada de Silves, com casas caiadas de barras ocre e vermelhas" loading="lazy"></a>
+      <div class="rv__texto">
+        <p class="rv__etiqueta">Cultura</p>
+        <h3 class="rv__titulo"><a href="historia-silves.html">Silves</a></h3>
+        <p class="rv__resumo">Antiga capital do&nbsp;Algarve islâmico, Silves sobe a&nbsp;encosta até&nbsp;ao&nbsp;castelo de&nbsp;grés vermelho, sobre&nbsp;o&nbsp;rio&nbsp;Arade.</p>
+      </div>
     </article>
     </section>
 
@@ -127,27 +149,23 @@
       </div>
     </section>
 
-    <section class="rv-faixa">
-    <article class="rv rv--faixa" data-tema="cultura">
+
+    <section class="rv-faixa rv-faixa--par">
+    <article class="rv rv--larga" data-tema="cultura">
+      <a class="rv__foto" href="historia-castro-marim.html" tabindex="-1" aria-hidden="true"><img src="assets/img/historias/algarve/castro-marim.jpg?v=s1" alt="Forte de São Sebastião, em Castro Marim, sobre a colina" loading="lazy"></a>
+      <div class="rv__texto">
+        <p class="rv__etiqueta">Cultura</p>
+        <h3 class="rv__titulo"><a href="historia-castro-marim.html">Castro Marim</a></h3>
+        <p class="rv__resumo">Na&nbsp;foz do&nbsp;Guadiana, Castro Marim guarda um&nbsp;castelo e&nbsp;uma&nbsp;fortaleza, rodeados por&nbsp;salinas e&nbsp;pela&nbsp;reserva natural do&nbsp;sapal.</p>
+      </div>
+    </article>
+    <article class="rv rv--larga" data-tema="cultura">
       <a class="rv__foto" href="historia-tavira.html" tabindex="-1" aria-hidden="true"><img src="assets/img/historias/algarve/tavira-ponte.jpg?v=s1" alt="A ponte antiga de Tavira sobre o rio Gilão, com as casas da cidade ao fundo" loading="lazy"></a>
       <div class="rv__texto">
         <p class="rv__etiqueta">Cultura</p>
         <h3 class="rv__titulo"><a href="historia-tavira.html">Tavira, devagar: o&nbsp;rio, a&nbsp;ponte e&nbsp;as&nbsp;praças</a></h3>
         <p class="rv__resumo">Atravessada pelo&nbsp;Gilão, Tavira é&nbsp;das&nbsp;cidades mais elegantes do&nbsp;Algarve: igrejas, telhados de&nbsp;tesoura e&nbsp;praças à&nbsp;<span class="sem-quebra">beira-rio</span>.</p>
       </div>
-    </article>
-    </section>
-
-    <section class="rv-capa">
-    <article class="rv rv--capa" data-tema="cultura">
-      <div class="rv__texto">
-        <p class="rv__topo"><span class="rv__etiqueta">Cultura</span><span class="rv__data">Novembro 2026</span></p>
-        <div class="rv__capa-fundo">
-          <h3 class="rv__titulo"><a href="historia-castro-marim.html">Castro Marim</a></h3>
-          <p class="rv__resumo">Na&nbsp;foz do&nbsp;Guadiana, Castro Marim guarda um&nbsp;castelo e&nbsp;uma&nbsp;fortaleza, rodeados por&nbsp;salinas e&nbsp;pela&nbsp;reserva natural do&nbsp;sapal.</p>
-        </div>
-      </div>
-      <a class="rv__foto" href="historia-castro-marim.html" tabindex="-1" aria-hidden="true"><img src="assets/img/historias/algarve/castro-marim.jpg?v=s1" alt="Forte de São Sebastião, em Castro Marim, sobre a colina" loading="lazy"></a>
     </article>
     </section>
 
@@ -162,19 +180,19 @@
       </div>
     </article>
     <article class="rv rv--g-pequeno" data-tema="natureza">
-      <a class="rv__foto" href="historia-alcoutim.html" tabindex="-1" aria-hidden="true"><img src="assets/img/historias/algarve/alcoutim.jpg?v=s1" alt="Vista aérea de Sanlúcar de Guadiana, na margem espanhola, a partir de Alcoutim" loading="lazy"></a>
+      <a class="rv__foto" href="historia-carvoeiro.html" tabindex="-1" aria-hidden="true"><img src="assets/img/historias/algarve/carvoeiro.jpg?v=s1" alt="Praia do Carvoeiro com banhistas, entre falésias e casas brancas na encosta" loading="lazy"></a>
       <div class="rv__texto">
-        <p class="rv__etiqueta">Natureza</p>
-        <h3 class="rv__titulo"><a href="historia-alcoutim.html">Alcoutim e&nbsp;o&nbsp;Guadiana, o&nbsp;Algarve interior</a></h3>
+        <p class="rv__etiqueta">Mar</p>
+        <h3 class="rv__titulo"><a href="historia-carvoeiro.html">Carvoeiro, a&nbsp;praia entre&nbsp;as&nbsp;falésias</a></h3>
       </div>
     </article>
         </div>
         <div class="rv-grelha__col rv-grelha__col--b">
     <article class="rv rv--g-alto" data-tema="natureza">
-      <a class="rv__foto" href="historia-carvoeiro.html" tabindex="-1" aria-hidden="true"><img src="assets/img/historias/algarve/carvoeiro.jpg?v=s1" alt="Praia do Carvoeiro com banhistas, entre falésias e casas brancas na encosta" loading="lazy"></a>
+      <a class="rv__foto" href="historia-alcoutim.html" tabindex="-1" aria-hidden="true"><img src="assets/img/historias/algarve/alcoutim.jpg?v=s1" alt="Vista aérea de Sanlúcar de Guadiana, na margem espanhola, a partir de Alcoutim" loading="lazy"></a>
       <div class="rv__texto">
-        <p class="rv__etiqueta">Mar</p>
-        <h3 class="rv__titulo"><a href="historia-carvoeiro.html">Carvoeiro, a&nbsp;praia entre&nbsp;as&nbsp;falésias</a></h3>
+        <p class="rv__etiqueta">Natureza</p>
+        <h3 class="rv__titulo"><a href="historia-alcoutim.html">Alcoutim e&nbsp;o&nbsp;Guadiana, o&nbsp;Algarve interior</a></h3>
       </div>
     </article>
         </div>
@@ -402,7 +420,7 @@
   </li>
   <li class="painel__item"><a href="occasions.html" data-categoria="occasions">Occasions</a></li>
   <li class="painel__item"><a href="60-aniversario.html" data-categoria="60-aniversario">60.º Aniversário</a></li>
-  <li class="painel__item no-caminho"><a href="historias.html" data-categoria="historias" aria-current="page">Histórias</a></li>
+  <li class="painel__item no-caminho"><a href="historias.html" data-categoria="historias" aria-current="page">Journal</a></li>
   <li class="painel__item"><a href="explorar.html" data-categoria="explorar">Descobrir hotel</a></li>
   </ul>
   </div>
@@ -410,6 +428,6 @@
 </nav>
 <!-- /BLOCO: painel-menu -->
 
-<script src="assets/js/site.js?v=20261203m"></script>
+<script src="assets/js/site.js?v=20261204c"></script>
 </body>
 </html>

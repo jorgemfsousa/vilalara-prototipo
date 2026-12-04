@@ -24,3 +24,22 @@ html.a-entrar .menu-categorias { opacity: 0; transition: opacity 0.4s; }
   position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; height: 14svh;
   background: var(--cor-fundo); transform: scaleY(0); transform-origin: 50% 100%;
 }
+/* ao entrar numa categoria a sombra de baixo sai (os heróis das páginas já não a têm) */
+#home::after { transition: opacity 0.6s ease; }
+html.a-entrar #home::after { opacity: 0; }
+
+/* selo dos 60 anos, a branco, na posição em que está no topo da página 60.º Aniversário */
+.hero-troca .hero-troca__selo {
+  position: absolute; z-index: 2; inset: auto;
+  left: 50%; top: calc(var(--altura-barra) + clamp(40px, 6vw, 90px));
+  width: clamp(180px, 17vw, 280px); height: auto;
+  transform: translateX(-50%);
+  filter: brightness(0) invert(1); object-fit: contain;
+}
+
+/* ao entrar no 60.º Aniversário: fundo claro por cima da foto, selo de branco a escuro (como na página) */
+.hero-troca__fundo { position: absolute; inset: 0; z-index: 1; background: var(--cor-fundo); opacity: 0; transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+html.a-entrar-60 .hero-troca__fundo { opacity: 1; }
+.hero-troca .hero-troca__selo { transition: opacity 0.7s ease, filter 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+html.a-entrar-60 .hero-troca .hero-troca__selo { filter: brightness(0); opacity: 0.82; }
+html.a-entrar-60 .cab-home { opacity: 0; transition: opacity 0.3s; }

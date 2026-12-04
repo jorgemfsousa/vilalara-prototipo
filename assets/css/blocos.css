@@ -4430,3 +4430,99 @@ html.privacidade-aberta { overflow: hidden; }
 @keyframes seta-aparece-75 { to { opacity: 0.75; } }
 /* a seta antiga das transições (fixa, fora dos slides) já não é usada: a seta vem com a faixa dentro do slide */
 body > .seta-transicao { display: none; }
+/* heróis com faixa: sem a sombra inferior na foto — a faixa já separa a foto do conteúdo (2026-12-04) */
+.landing--com-faixa::after { content: none; }
+/* homepage (slides) → página: a sombra desaparece enquanto a faixa sobe, para chegar igual à página */
+.slide.faixa-a-entrar::after { content: ""; animation: sombra-sai 900ms var(--curva) both; }
+@keyframes sombra-sai { to { opacity: 0; } }
+/* 60.º Aniversário: faixa larga com o texto por baixo da foto, como os outros cartões (2026-12-04) */
+.rv--larga .rv__foto { aspect-ratio: 16 / 7.5; }
+@media (max-width: 900px) { .rv--larga .rv__foto { aspect-ratio: 4 / 5; } }
+.rv--larga .rv__resumo { margin-left: 0; max-width: 46ch; }
+
+/* 60 Aniversário: par Thalasso + Martina, como Blanc des Blancs + Santos Populares (2026-12-04) */
+@media (min-width: 901px) {
+  .rv-grelha--par .rv-grelha__corpo { grid-template-rows: clamp(420px, 40vw, 700px) auto; }
+  .rv-grelha--par .rv-grelha__col--b { grid-column: 2; }
+  .rv-grelha--par .rv-grelha__col--c { grid-column: 3; }
+}
+
+/* Uma semana de sabores: texto em cima, os quatro chefs na zona do texto, em baixo (2026-12-04) */
+.rv-capa--com-chefs .rv__capa-fundo { margin-top: clamp(28px, 3vw, 48px); }
+.rv-capa--com-chefs .rv__texto .rv__chefs { margin: auto 0 0; padding: clamp(28px, 3vw, 48px) 0 0; gap: clamp(12px, 1.4vw, 20px); }
+.rv-capa--com-chefs { padding-bottom: 0; }
+@media (max-width: 900px) { .rv-capa--com-chefs .rv__texto .rv__chefs { margin-top: 28px; } }
+.rv-capa--com-chefs .rv--capa .rv__texto { justify-content: flex-start; }
+.rv-capa--com-chefs .rv__capa-fundo { margin-top: 0; }
+.rv-capa--com-chefs .rv__texto .rv__chefs li { font-size: 0.6875rem; line-height: 1.35; }
+.rv-capa--com-chefs .rv__texto .rv__chefs strong, .rv-capa--com-chefs .rv__texto .rv__chefs span { white-space: nowrap; }
+.rv-capa--com-chefs .rv__texto .rv__chefs img { margin-bottom: 8px; }
+
+/* trio Atlântico · Thalasso · Martina: as três fotos à mesma altura */
+@media (min-width: 901px) {
+  .rv-grelha--par .rv-grelha__col--a { grid-column: 1; }
+}
+
+/* 60 Aniversário: mais área negativa entre os blocos de eventos, o conteúdo respira (2026-12-04) */
+.revista-topo--60 ~ .rv-grelha,
+.revista-topo--60 ~ .rv-capa,
+.revista-topo--60 ~ * .rv-grelha,
+.revista-topo--60 ~ * .rv-capa { margin-bottom: clamp(72px, 9vw, 160px); }
+
+/* 60 Aniversário: introdução em dois blocos equilibrados, sem efeito de funil (2026-12-04) */
+.revista-topo--60 .revista-topo__texto { max-width: 60ch; text-wrap: balance; }
+.revista-topo--60 .revista-topo__texto > span { display: block; text-wrap: balance; }
+.revista-topo--60 .revista-topo__texto > span + span { margin-top: 0.9em; }
+
+/* Artigo: pequeno subtítulo de secção (Off The Table, 2026-12-04) */
+.artigo__subtitulo { margin: 2.2em 0 0.9em; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cor-texto); }
+.artigo > p strong { font-weight: 400; color: var(--cor-texto); }
+
+/* Histórias: dois cartões largos lado a lado (Tavira + Silves), mantendo a área esquerda livre (2026-12-04) */
+.rv-faixa--par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rv-vao); align-items: start; }
+.rv-faixa--par .rv--larga .rv__foto { aspect-ratio: 1 / 1; }
+@media (max-width: 900px) { .rv-faixa--par { grid-template-columns: minmax(0, 1fr); } }
+
+/* Histórias: mais área negativa entre os blocos, como no 60.º Aniversário (2026-12-04) */
+.revista .revista__composicao[data-revista] > section[class] { margin-bottom: clamp(56px, 6vw, 104px); }
+/* Histórias: fotos das grelhas um pouco mais altas (como no 60.º Aniversário) */
+@media (min-width: 901px) {
+  .revista__composicao[data-revista] .rv-grelha__corpo { grid-template-rows: clamp(480px, 47vw, 860px) auto; }
+}
+
+/* Journal: menu de categorias no estilo da barra "vantagens" (Reservas), 2026-12-04 */
+.journal-menu.historias-filtro { display: block; padding: 0 var(--margem-lateral) clamp(80px, 8.5vw, 140px); }
+.journal-menu ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.journal-menu li { padding: 0; }
+.journal-menu.historias-filtro button {
+  width: 100%; padding: 4px 12px; font-family: var(--fonte-titulos); font-size: 0.8125rem; letter-spacing: 0.06em;
+  color: var(--cor-texto-suave); text-underline-offset: 0.6em;
+}
+.journal-menu.historias-filtro button[aria-pressed="true"], .journal-menu.historias-filtro button:hover { color: var(--cor-texto); }
+@media (max-width: 900px) {
+  .journal-menu ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+  .journal-menu li:nth-child(3) { border-left: 0; }
+}
+/* Journal filtrado: os cartões de capa ficam como os restantes (foto em cima, texto por baixo) */
+.revista__resultado .rv--capa { display: flex; flex-direction: column; }
+.revista__resultado .rv--capa .rv__foto { order: -1; min-height: 0; height: auto; width: 100%; min-width: 0; }
+.revista__resultado .rv--capa { min-width: 0; }
+.revista__resultado .rv--capa .rv__texto { background: none; padding: clamp(14px, 1.4vw, 20px) 0 0; gap: 0; }
+.revista__resultado .rv--capa .rv__data { display: none; }
+.revista__resultado .rv--capa .rv__titulo { font-size: clamp(0.9375rem, 0.85rem + 0.25vw, 1.0625rem); text-transform: none; }
+.revista .revista__resultado .rv { display: flex; flex-direction: column; grid-row: auto; grid-template-rows: none; min-width: 0; }
+.revista .revista__resultado .rv__foto { order: -1; width: 100%; height: auto; flex: none; }
+/* Artigo: botões lado a lado; o botão do guia logo a seguir à introdução (2026-12-04) */
+.artigo__convite { flex-wrap: wrap; gap: 14px 18px; }
+.artigo__convite--guia { justify-content: flex-start; margin: 0 0 clamp(28px, 3vw, 44px); }
+.revista .revista__resultado .rv--capa .rv__titulo,
+.revista .revista__resultado .rv--capa .rv__titulo a { font-family: var(--fonte-texto); font-size: 15px; font-weight: 300; letter-spacing: normal; color: rgb(107, 106, 106); text-transform: none; }
+/* Journal: as duas fotos da coluna da esquerda crescem para a coluna acabar alinhada com as fotos altas */
+@media (min-width: 901px) {
+  .revista__composicao[data-revista] .rv-grelha__col--a { display: flex; flex-direction: column; }
+  .revista__composicao[data-revista] .rv-grelha__col--a .rv--g-pequeno { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .revista__composicao[data-revista] .rv-grelha__col--a .rv--g-pequeno .rv__foto { flex: 1; aspect-ratio: auto; min-height: 0; }
+  .revista__composicao[data-revista] .rv-grelha__col--a .rv--g-pequeno .rv__foto img { height: 100%; }
+}
+/* 60 Aniversário: o último bloco não soma margem antes do rodapé (2026-12-05) */
+.revista #destaques > section:last-child { margin-bottom: 0; }
