@@ -16,6 +16,7 @@
   --dourado: #c9a46a;
   position: relative;
   height: 100svh;
+  height: var(--altura-ecra, 100svh);   /* com a escala de ecrã, a altura é a do ecrã sem zoom */
   min-height: 560px;
   overflow: hidden;
   background: var(--papel);
@@ -497,3 +498,59 @@ html.menu-fixo .veu-painel { display: none; }
 /* categoria escolhida nos botões de baixo: pontos a branco, com o nome sempre visível (2026-11-24) */
 .explorar__ponto.destacado .explorar__pino button { background: #fff; color: var(--cor-castanho-marca); }
 .explorar__ponto.destacado .explorar__nome { opacity: 1; transform: translate(-50%, 0); }
+/* Descobrir hotel com o menu aberto (2026-12-03): sem o ☰ (o menu já está à vista; fecha-se no ×)
+   e o monograma VL centrado na página inteira, não só na área à direita do menu */
+@media (min-width: 901px) {
+  html.menu-fixo.painel-aberto .cab-interior .botao-menu { display: none; }
+  html.menu-fixo.painel-aberto .cab-interior  .cab-interior__monograma { translate: calc(var(--largura-painel) / -2) 0; }
+}
+
+/* Ao passar o rato (e no ponto ativo): o círculo estica para a direita e fica uma só caixa
+   "20 | Os Hibíscus" — o número não sai do sítio (2026-12-03) */
+.explorar__pino button { isolation: isolate; }
+.explorar__n { position: relative; }
+.explorar__rotulo {
+  position: absolute; z-index: -1; left: 0; top: 0; height: 100%;
+  display: flex; align-items: center;
+  padding: 0 16px 0 32px;
+  border-radius: 16px;
+  background: inherit;
+  box-shadow: 0 6px 16px rgba(30, 20, 10, 0.3);
+  white-space: nowrap;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  clip-path: inset(0 calc(100% - 32px) 0 0 round 16px);
+  transition: clip-path 0.4s cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+}
+.explorar__sep { margin: 0 0.7em 0 0.1em; opacity: 0.45; font-weight: 300; }
+.explorar__pino button:hover .explorar__rotulo,
+.explorar__pino button:focus-visible .explorar__rotulo,
+.explorar__ponto.ativo .explorar__rotulo { clip-path: inset(0 0 0 0 round 16px); }
+/* o círculo já não cresce nem mostra o nome solto por cima (fica tudo na caixa) */
+.explorar__pino button:hover, .explorar__pino button:focus-visible,
+.explorar__ponto.ativo .explorar__pino button { transform: none; }
+.explorar__pino:hover .explorar__nome,
+.explorar__pino:focus-within .explorar__nome,
+.explorar__ponto.ativo .explorar__nome { opacity: 0; }
+.explorar__ponto.destacado:not(.ativo) .explorar__pino:not(:hover) .explorar__nome { opacity: 1; }
+/* o ponto com a caixa aberta fica por cima dos outros */
+.explorar__ponto:hover, .explorar__ponto.ativo { z-index: 5; }
+/* ao passar o rato a caixa inverte: fundo branco, número e nome em castanho (2026-12-03) */
+.explorar__pino button:hover,
+.explorar__pino button:focus-visible { background: #fff; color: var(--cor-castanho-marca); }
+/* categoria escolhida: cada ponto da categoria abre a mesma caixa "N | NOME", a branco (2026-12-03) */
+.explorar__ponto.destacado .explorar__rotulo { clip-path: inset(0 0 0 0 round 16px); }
+.explorar__ponto.destacado .explorar__pino button { background: #fff; color: var(--cor-castanho-marca); }
+.explorar__ponto.destacado .explorar__nome,
+.explorar__ponto.destacado:not(.ativo) .explorar__pino:not(:hover) .explorar__nome { opacity: 0; }
+.explorar__ponto.destacado { z-index: 4; }
+/* categoria escolhida: haste a branco (lê-se sobre a foto) e a esticar suavemente quando a caixa tem de subir */
+.explorar__ponto.destacado .explorar__haste { background: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0.55)); transition: height 0.3s ease; }
+.explorar__ponto.destacado .explorar__chao { background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25); }
+/* ao passar o rato (e no ponto ativo): traço e pontinho do chão também a branco (2026-12-03) */
+.explorar__pino:hover .explorar__haste,
+.explorar__pino:focus-within .explorar__haste,
+.explorar__ponto.ativo .explorar__haste { background: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0.55)); }
+.explorar__pino:hover .explorar__chao,
+.explorar__pino:focus-within .explorar__chao,
+.explorar__ponto.ativo .explorar__chao { background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25); }

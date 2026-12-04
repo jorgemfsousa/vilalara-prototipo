@@ -2,13 +2,45 @@
    VILALARA — COMPORTAMENTOS
    Não é preciso mexer aqui para mudar fotos ou textos.
    1. Painel lateral (☰)
-   2. Barra das páginas interiores: recolhe a descer, aparece a subir
+   2. Barra das páginas interiores: sempre visível (já não recolhe ao fazer scroll)
    3. Home: categoria visível sublinhada no menu + deslocação das fotos
    ===================================================================== */
 (function () {
   "use strict";
 
   var reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 0. Botão "Voltar" no cabeçalho das páginas interiores (2026-12-03) ----------
+     Pedido dos testes com utilizadores: um botão visível para voltar atrás.
+     Se a pessoa veio de outra página do site, volta a essa página;
+     se entrou diretamente, sobe para a categoria da página (ou para a home). */
+  (function criarVoltar() {
+    var cab = document.querySelector("header.cab-interior");
+    var menu = cab && cab.querySelector(".botao-menu");
+    if (!menu) return;
+    var esquerda = document.createElement("div");
+    esquerda.className = "cab-esquerda";
+    menu.parentNode.insertBefore(esquerda, menu);
+    esquerda.appendChild(menu);
+    var voltar = document.createElement("button");
+    voltar.type = "button";
+    voltar.className = "botao-voltar";
+    voltar.setAttribute("aria-label", "Voltar à página anterior");
+    voltar.innerHTML = '<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H1.5M6.5 1L1.5 6l5 5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Voltar</span>';
+    esquerda.appendChild(voltar);
+    voltar.addEventListener("click", function () {
+      var ref = document.referrer;
+      if (ref && ref.indexOf(location.origin) === 0 && ref.split("#")[0] !== location.href.split("#")[0] && history.length > 1) {
+        history.back();
+        return;
+      }
+      var cat = document.querySelector(".painel__menu > ul > .painel__item.no-caminho a");
+      var aqui = location.pathname.split("/").pop() || "index.html";
+      var destino = cat ? cat.getAttribute("href") : "";
+      if (!destino || destino.split("#")[0] === aqui) destino = "index.html";
+      location.href = destino;
+    });
+  })();
 
   /* ---------- 1. Painel lateral ---------- */
   var painel = document.querySelector(".painel");
@@ -73,34 +105,10 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lista.hidden) { abrir(false); botao.focus(); } });
   });
 
-  /* ---------- 2. Barra interior: recolhe / aparece ----------
-     Recolhe enquanto se faz scroll para baixo e volta a aparecer assim que
-     o scroll para (ou quando se sobe). */
+  /* ---------- 2. Barra interior: sempre visível ----------
+     (2026-12-03, testes com utilizadores) Deixou de recolher ao fazer scroll:
+     a barra fica sempre presente no topo. */
   var barra = document.querySelector(".cab-interior:not(.cab-transicao)");
-  if (barra) {
-    var ultimoY = window.scrollY;
-    var pedido = false;
-    var paragem = null;
-    window.addEventListener("scroll", function () {
-      clearTimeout(paragem);
-      paragem = setTimeout(function () { barra.classList.remove("recolhido"); }, 220);   // parou de fazer scroll
-      if (pedido) return;
-      pedido = true;
-      requestAnimationFrame(function () {
-        var y = window.scrollY;
-        var limite = barra.offsetHeight;
-        if (painel && painel.classList.contains("aberto")) {
-          barra.classList.remove("recolhido");
-        } else if (y > ultimoY && y > limite) {
-          barra.classList.add("recolhido");      // a descer
-        } else if (y < ultimoY - 2 || y <= limite) {
-          barra.classList.remove("recolhido");   // a subir
-        }
-        ultimoY = y;
-        pedido = false;
-      });
-    }, { passive: true });
-  }
 
   /* ---------- 2b. Barra: a cor adapta-se ao que está por baixo ----------
      Por cima de fotografias ou fundos escuros/coloridos: branca.
@@ -149,7 +157,7 @@
         p.classList.toggle("parte--claro", corP === "claro");
       });
     }
-    var partes = Array.prototype.slice.call(barra.querySelectorAll(".botao-menu, .cab-interior__monograma, .idioma__botao, .cab-acoes > .botao-link"));
+    var partes = Array.prototype.slice.call(barra.querySelectorAll(".botao-menu, .botao-voltar, .cab-interior__monograma, .idioma__botao, .cab-acoes > .botao-link"));
     var pedidoCor = false;
     window.addEventListener("scroll", function () {
       if (pedidoCor) return; pedidoCor = true;
@@ -867,6 +875,16 @@
       var tituloLanding = slide.getAttribute("data-landing-titulo");
       if (tituloLanding) {
         anim.cancel();
+        // páginas com faixa branca no hero: a home ganha a mesma faixa (a subir) antes de mudar de página
+        if (slide.hasAttribute("data-landing-faixa")) {
+          slide.classList.add("landing--com-faixa", "faixa-a-entrar");
+          // a seta aparece logo com a faixa, no mesmo sítio onde está na página
+          var setaT = document.createElement("span");
+          setaT.className = "seta-scroll seta-transicao";
+          setaT.setAttribute("aria-hidden", "true");
+          setaT.innerHTML = '<svg viewBox="0 0 14 32" fill="none" stroke="currentColor" stroke-width="1"><path d="M7 0v31M1 25l6 6 6-6"/></svg>';
+          slide.appendChild(setaT);
+        }
         var caixaT = document.createElement("div");
         caixaT.className = "hero-quarto__texto hero-titulo-transicao";
         caixaT.setAttribute("aria-hidden", "true");
@@ -952,6 +970,8 @@
     aAbrir = false;
     document.documentElement.classList.remove("a-abrir");
     document.querySelectorAll(".palavra-voadora, .slide > .hero-restaurante[aria-hidden], .hero-titulo-transicao").forEach(function (v) { v.remove(); });
+    document.querySelectorAll(".seta-transicao").forEach(function (v) { v.remove(); });
+    document.querySelectorAll(".slide.faixa-a-entrar").forEach(function (sl) { sl.classList.remove("landing--com-faixa", "faixa-a-entrar"); });
     document.querySelectorAll(".slide.veu-a-entrar").forEach(function (sl) { sl.classList.remove("landing--veu", "veu-a-entrar"); });
     document.querySelectorAll(".menu-categorias a.escolhida").forEach(function (a) { a.classList.remove("escolhida"); });
   });
@@ -1145,6 +1165,7 @@
    --------------------------------------------------------------------- */
 (function () {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (!document.querySelector(".explorar")) return;   /* só na página Descobrir hotel (decisão do utilizador, 2026-12-03) */
   var NS = "http://www.w3.org/2000/svg";
   var el = document.createElement("div");
   el.className = "gaivota-cursor"; el.setAttribute("aria-hidden", "true");

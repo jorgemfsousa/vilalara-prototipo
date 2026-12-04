@@ -1,0 +1,86 @@
+/* Homepage estática (2026-12-04, a partir do teste 2) — ao passar o rato numa categoria, o hero inteiro troca
+   para a foto dela (por cima do vídeo); ao sair da barra volta o vídeo. Ao clicar, a foto já está
+   no sítio do hero da página: sobe a faixa branca e a página abre sem salto. Só em computador. */
+(function () {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matches) return;
+  var html = document.documentElement;
+  html.classList.add("home-estatica");
+  window.scrollTo(0, 0);
+
+  var menu = document.querySelector(".menu-categorias");
+  if (!menu) return;
+  var ligacoes = Array.prototype.slice.call(menu.querySelectorAll("a[data-abre-categoria]"));
+
+  var camada = document.createElement("div");
+  camada.className = "hero-troca";
+  camada.setAttribute("aria-hidden", "true");
+  document.getElementById("home").appendChild(camada);
+  var fotos = {};
+  ligacoes.forEach(function (a) {
+    var id = a.getAttribute("data-abre-categoria");
+    var slide = document.getElementById(id);
+    var img = slide && slide.querySelector(".slide__media img");
+    if (!img) return;
+    var f = document.createElement("img");
+    f.src = img.getAttribute("src");
+    f.alt = "";
+    f.style.objectPosition = (slide.querySelector(".slide__media").style.getPropertyValue("--foco") || "50% 50%").trim();
+    camada.appendChild(f);
+    fotos[id] = { img: f, faixa: slide.hasAttribute("data-landing-faixa") };
+  });
+
+  var aAbrir = false, saida;
+  function mostra(id) {
+    if (aAbrir || !fotos[id]) return;
+    clearTimeout(saida);
+    Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.toggle("ativa", k === id); });
+    html.classList.add("a-escolher");
+  }
+  function esconde() {
+    if (aAbrir) return;
+    // pequena espera: ao passar de uma categoria para a seguinte não pisca o vídeo
+    saida = setTimeout(function () {
+      Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.remove("ativa"); });
+      html.classList.remove("a-escolher");
+    }, 120);
+  }
+  ligacoes.forEach(function (a) {
+    var id = a.getAttribute("data-abre-categoria");
+    a.addEventListener("mouseenter", function () { mostra(id); });
+    a.addEventListener("focus", function () { mostra(id); });
+    a.addEventListener("mouseleave", esconde);
+    a.addEventListener("blur", esconde);
+  });
+
+  // clique: a foto já está no sítio; sobe a faixa e muda de página (substitui a transição antiga)
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(".menu-categorias a[data-abre-categoria]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); e.stopPropagation();
+    if (aAbrir) return;
+    var id = a.getAttribute("data-abre-categoria"), url = a.getAttribute("href");
+    if (!fotos[id]) { location.href = url; return; }
+    if (window.scrollY > 0) window.scrollTo(0, 0);   /* se estava a ver o rodapé, volta ao vídeo */
+    mostra(id);
+    aAbrir = true;
+    html.classList.add("a-entrar");
+    var espera = 450;
+    if (fotos[id].faixa) {
+      var faixa = document.createElement("div");
+      faixa.className = "faixa-teste";
+      if (id === "wellness") faixa.style.background = "var(--cor-wellness-fundo)";   /* página com tema escuro */
+      document.body.appendChild(faixa);
+      faixa.animate([{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 700, delay: 250, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
+      espera = 1100;
+    }
+    setTimeout(function () { location.href = url; }, espera);
+  }, true);
+
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    aAbrir = false;
+    html.classList.remove("a-entrar", "a-escolher");
+    Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.remove("ativa"); });
+    document.querySelectorAll(".faixa-teste").forEach(function (f) { f.remove(); });
+  });
+})();

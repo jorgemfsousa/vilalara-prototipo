@@ -1,0 +1,26 @@
+/* Homepage estática (2026-12-04, a partir do teste 2): sem slides; o hero troca para a foto da categoria
+   ao passar o rato (ver home-estatica.js). O rodapé continua por baixo do vídeo. Só em computador. */
+html.home-estatica .slide:not(#home),
+html.home-estatica #home .slide__ligacao,
+html.home-estatica #home .seta-scroll { display: none; }
+
+/* a foto ocupa o mesmo espaço que a foto do hero das páginas (14% a mais em baixo) */
+.hero-troca { position: absolute; left: 0; right: 0; top: 0; height: 114%; z-index: 0; pointer-events: none; }
+.hero-troca img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.hero-troca img.ativa { opacity: 1; }
+/* a sombra de baixo do slide fica por cima da foto (as categorias continuam a ler-se) */
+#home::after { z-index: 1; }
+#home .slide__texto { z-index: 2; transition: opacity 0.5s ease; }
+/* enquanto se vê uma categoria, o título da homepage sai */
+html.a-escolher #home .slide__texto { opacity: 0; }
+/* ao entrar: as categorias desaparecem e fica só a foto */
+html.a-entrar .menu-categorias { opacity: 0; transition: opacity 0.4s; }
+
+.faixa-teste {
+  position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; height: 14svh;
+  background: var(--cor-fundo); transform: scaleY(0); transform-origin: 50% 100%;
+}

@@ -311,7 +311,7 @@ html:has(.home-slides) { scroll-snap-type: y mandatory; }
   color: var(--cor-texto);
   transition: transform var(--duracao) var(--curva);
 }
-.cab-interior.recolhido { transform: translateY(-101%); }
+.cab-interior.recolhido { transform: none; }   /* a barra já não recolhe (2026-12-03) */
 
 .cab-interior .botao-menu { justify-self: start; }
 .cab-interior__monograma img { width: auto; height: clamp(18px, 1.6vw, 23px); }
@@ -4365,3 +4365,68 @@ html.privacidade-aberta { overflow: hidden; }
 .slide.landing { background: var(--cor-fundo); }
 .slide.landing .slide__media img.a-carregar { opacity: 0; }
 .slide.landing .slide__media img { transition: opacity 0.45s ease; }
+
+/* Botão "Voltar" no cabeçalho das páginas interiores (2026-12-03; criado em site.js, ao lado do ☰) */
+.cab-esquerda { justify-self: start; display: flex; align-items: center; gap: clamp(22px, 2.4vw, 36px); }
+.botao-voltar {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 4px 2px;
+  font-family: var(--fonte-texto); font-size: var(--tam-etiqueta);
+  letter-spacing: var(--espaco-letras-menu); text-transform: uppercase;
+  color: inherit; opacity: 0.85;
+  text-decoration: underline; text-decoration-color: transparent;
+  text-underline-offset: 0.45em; text-decoration-thickness: 1px;
+  transition: opacity var(--duracao) var(--curva), text-decoration-color var(--duracao) var(--curva), color 350ms var(--curva);
+}
+.botao-voltar svg { width: 20px; height: 12px; flex: none; transition: transform var(--duracao) var(--curva); }
+.botao-voltar:hover, .botao-voltar:focus-visible { opacity: 1; text-decoration-color: currentColor; }
+.botao-voltar:hover svg { transform: translateX(-3px); }
+@media (max-width: 700px) {
+  .cab-esquerda { gap: 18px; }
+  .botao-voltar span { display: none; }   /* no telemóvel fica só a seta, ao lado do ☰ */
+  .botao-voltar svg { width: 22px; height: 13px; }
+}
+
+/* (2026-12-03; testado no Our Heritage, aplicado a todos os heróis): hero um pouco mais baixo, com uma faixa branca por baixo
+   e a seta escura nessa faixa — para se perceber logo que a página continua (testes com utilizadores) */
+.landing--com-faixa { --faixa: 14svh; }
+/* a foto fica exatamente como na homepage (mesmo tamanho e enquadramento → transição sem salto);
+   a faixa é uma camada por cima, na parte de baixo */
+.landing--com-faixa::before {
+  content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0;
+  height: var(--faixa); background: var(--cor-fundo); pointer-events: none;
+}
+.landing--com-faixa .hero-quarto__texto,
+.landing--com-faixa .hero-detalhe__texto { top: calc((100% - var(--faixa)) / 2); }
+.landing--com-faixa .seta-scroll {
+  bottom: calc(var(--faixa) / 2 - 28px);
+  color: var(--cor-preto-70);
+}
+.landing--com-faixa .seta-scroll:hover { color: var(--cor-preto-90); }
+.landing--com-faixa::after { bottom: var(--faixa); }   /* a sombra de baixo fica só sobre a foto; a faixa fica branca */
+
+/* Homepage → Our Heritage: durante a transição a faixa branca sobe por baixo da foto,
+   para a home acabar igual ao hero da página (2026-12-03) */
+.faixa-a-entrar::before { transform-origin: 50% 100%; animation: faixa-sobe 1100ms var(--curva) both; }
+.faixa-a-entrar::after { animation: sombra-sobe 1100ms var(--curva) both; }
+@keyframes faixa-sobe { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes sombra-sobe { from { bottom: 0; } to { bottom: var(--faixa); } }
+.slide .seta-transicao { opacity: 0; animation: seta-aparece 500ms ease 450ms forwards, seta-sobe-desce 2.4s var(--curva) infinite; }
+@keyframes seta-aparece { to { opacity: 1; } }
+/* páginas Wellness (tema escuro): a faixa acompanha o fundo escuro da página e a seta fica clara */
+.tema-escuro .landing--com-faixa .seta-scroll { color: var(--cor-texto); opacity: 0.75; }
+.tema-escuro .landing--com-faixa .seta-scroll:hover { color: var(--cor-texto); opacity: 1; }
+/* palavra "Scroll" muito pequena ao lado da seta (2026-12-03, testes com utilizadores) */
+.landing--com-faixa .seta-scroll::after {
+  content: "Scroll";
+  position: absolute; left: 50%; top: -4px; transform: translate(-50%, -100%); padding-left: 0.18em;
+  font-family: var(--fonte-texto, inherit); font-size: 9px; font-weight: 400;
+  letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap;
+}
+/* Homepage → Wellness: a faixa já sobe escura (como na página, tema escuro) e a seta vem clara */
+#wellness.faixa-a-entrar::before { background: var(--cor-wellness-fundo); }
+#wellness .seta-transicao { color: var(--cor-cartao-claro); }
+#wellness .seta-transicao { opacity: 0; animation: seta-aparece-75 500ms ease 450ms forwards, seta-sobe-desce 2.4s var(--curva) infinite; }
+@keyframes seta-aparece-75 { to { opacity: 0.75; } }
+/* a seta antiga das transições (fixa, fora dos slides) já não é usada: a seta vem com a faixa dentro do slide */
+body > .seta-transicao { display: none; }

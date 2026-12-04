@@ -7,6 +7,7 @@
    ================================================================= */
 (function () {
   "use strict";
+  var ESCALA = 1;   /* escala de ecrã (ver escala()) */
   var raiz = document.querySelector("[data-explorar]");
   if (!raiz) return;
 
@@ -186,14 +187,14 @@
     mapa.style.setProperty("--t", cam.t.toFixed(3) + "deg");
     mapa.style.setProperty("--r", r.toFixed(3) + "deg");
     /* cada círculo segue a sua âncora no mapa 3D, mas é desenhado plano: fica sempre redondo */
-    var base = raiz.getBoundingClientRect(), H = base.height || 1;
+    var base = raiz.getBoundingClientRect(), H = (base.height / ESCALA) || 1, LW = base.width / ESCALA;
     for (var i = 0; i < elementos.length; i++) {
       var o = elementos[i], a = o.ancora.getBoundingClientRect();
-      var x = a.left - base.left, y = a.top - base.top;
+      var x = (a.left - base.left) / ESCALA, y = (a.top - base.top) / ESCALA;   /* medidas em px do ecrã → px da página (escala) */
       var k = 1;
       o.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
       o.el.style.setProperty("--k", k.toFixed(3));
-      o.el.style.visibility = (y < -40 || y > H + 60 || x < -60 || x > base.width + 60) ? "hidden" : "";
+      o.el.style.visibility = (y < -40 || y > H + 60 || x < -60 || x > LW + 60) ? "hidden" : "";
     }
     arrumaNomes();
     requestAnimationFrame(quadro);
@@ -203,45 +204,35 @@
      cada nome tenta, por ordem, ficar por cima do ponto, à direita, à esquerda ou por baixo,
      e fica no primeiro lugar que não toque nos nomes já colocados nem nos círculos */
   function arrumaNomes() {
+    /* caixas "N | NOME" da categoria escolhida (2026-12-03): nunca se sobrepõem.
+       Quando uma toca noutra, a haste do ponto estica (de 30 em 30 px) e a caixa sobe. */
     var lista = [];
     for (var i = 0; i < elementos.length; i++) {
-      var o = elementos[i], nome = o.nomeEl || (o.nomeEl = o.el.querySelector(".explorar__nome"));
+      var o = elementos[i];
+      o.hasteEl = o.hasteEl || o.el.querySelector(".explorar__haste");
       if (!o.el.classList.contains("destacado") || o.el.style.visibility === "hidden") {
-        if (nome.style.transform) nome.style.transform = "";
+        if (o.extra) { o.extra = 0; o.hasteEl.style.height = ""; }
         continue;
       }
+      var bt = o.el.querySelector("button").getBoundingClientRect();
+      var rt = (o.rotEl = o.rotEl || o.el.querySelector(".explorar__rotulo")).getBoundingClientRect();
+      var f = bt.height / 32, e = (o.hasteEl.offsetHeight - 26) * f;   /* px do ecrã por px da haste; subida real neste instante (mesmo a meio da animação) → sem tremer */
+      o.base = { l: Math.min(bt.left, rt.left), r: Math.max(bt.right, rt.right), t: rt.top + e, b: rt.bottom + e, f: f };
       lista.push(o);
     }
     if (!lista.length) return;
-    var circulos = lista.map(function (o) {
-      var b = o.el.querySelector("button").getBoundingClientRect();
-      return { l: b.left - 4, t: b.top - 4, r: b.right + 4, b: b.bottom + 4 };
-    });
-    lista.sort(function (a, b) { return a.el.getBoundingClientRect().top - b.el.getBoundingClientRect().top; });
-    var colocados = circulos.slice();
+    lista.sort(function (a, b) { return b.base.b - a.base.b; });   /* de baixo para cima */
+    var colocadas = [];
     lista.forEach(function (o) {
-      var nome = o.nomeEl, w = nome.offsetWidth, h = nome.offsetHeight;
-      var bt = o.el.querySelector("button").getBoundingClientRect();
-      var cx = (bt.left + bt.right) / 2, cy = (bt.top + bt.bottom) / 2, raio = bt.width / 2;
-      var pino = o.el.querySelector(".explorar__pino").getBoundingClientRect();
-      /* posição normal: centrado por cima do círculo, 8px acima */
-      var baseL = cx - w / 2, baseT = bt.top - 8 - h;
-      var opcoes = [
-        [0, 0],                                                     /* por cima */
-        [raio + 10 + w / 2, cy - h / 2 - baseT],                    /* à direita */
-        [-(raio + 10 + w / 2), cy - h / 2 - baseT],                 /* à esquerda */
-        [0, pino.bottom + 8 - baseT],                               /* por baixo */
-        [raio + 10 + w / 2, -h - 6], [-(raio + 10 + w / 2), -h - 6] /* em cima, desviado */
-      ];
-      var escolha = opcoes[0];
-      for (var k = 0; k < opcoes.length; k++) {
-        var r = { l: baseL + opcoes[k][0], t: baseT + opcoes[k][1] };
-        r.r = r.l + w; r.b = r.t + h;
-        var choca = colocados.some(function (c) { return !(r.r + 4 < c.l || r.l - 4 > c.r || r.b + 4 < c.t || r.t - 4 > c.b); });
-        if (!choca) { escolha = opcoes[k]; colocados.push(r); break; }
-        if (k === opcoes.length - 1) colocados.push({ l: baseL, t: baseT, r: baseL + w, b: baseT + h });
+      var q = o.base, extra = 0;
+      for (var passo = 0; passo <= 10; passo++) {
+        extra = passo * 30;
+        var d = extra * q.f, r = { l: q.l, r: q.r, t: q.t - d, b: q.b - d };
+        var choca = colocadas.some(function (c) { return !(r.r + 6 < c.l || r.l - 6 > c.r || r.b + 4 < c.t || r.t - 4 > c.b); });
+        if (!choca) { colocadas.push(r); break; }
+        if (passo === 10) colocadas.push(r);
       }
-      nome.style.transform = "translate(calc(-50% + " + escolha[0].toFixed(1) + "px), " + escolha[1].toFixed(1) + "px)";
+      if (extra !== (o.extra || 0)) { o.extra = extra; o.hasteEl.style.height = (26 + extra) + "px"; }
     });
   }
 
@@ -266,7 +257,9 @@
         "</div>";
       el.querySelector(".explorar__nome").textContent = p.nome;
       var b = el.querySelector("button");
-      b.textContent = p.n;
+      b.innerHTML = '<span class="explorar__n"></span><span class="explorar__rotulo" aria-hidden="true"><span class="explorar__sep">|</span></span>';
+      b.querySelector(".explorar__n").textContent = p.n;
+      b.querySelector(".explorar__rotulo").appendChild(document.createTextNode(p.nome));
       b.setAttribute("aria-label", p.n + ", " + p.nome);
       b.addEventListener("click", function (e) { e.stopPropagation(); pararVisita(); abrir(p); });
       camadaMarcadores.appendChild(el);
@@ -475,7 +468,7 @@
       limita();
       return;
     }
-    var dx = e.clientX - t.x, dy = e.clientY - t.y;
+    var dx = (e.clientX - t.x) / ESCALA, dy = (e.clientY - t.y) / ESCALA;
     t.x = e.clientX; t.y = e.clientY;
     var r = (cam.r) * Math.PI / 180, c = Math.cos(cam.t * Math.PI / 180) || 1;
     var sy = dy / c;
@@ -497,13 +490,14 @@
     e.preventDefault();
     pararVisita();
     var base = raiz.getBoundingClientRect();
-    var cx = base.left + base.width / 2 + cam.ox, cy = base.top + base.height / 2 + cam.oy;
-    var mx = alvo.x + (e.clientX - cx) / (alvo.z * S), my = alvo.y + (e.clientY - cy) / (alvo.z * SH);
+    var cx = base.left + base.width / 2 + cam.ox * ESCALA, cy = base.top + base.height / 2 + cam.oy * ESCALA;
+    var ex = (e.clientX - cx) / ESCALA, ey = (e.clientY - cy) / ESCALA;
+    var mx = alvo.x + ex / (alvo.z * S), my = alvo.y + ey / (alvo.z * SH);
     var passo = e.ctrlKey ? 0.012 : 0.0022;
     alvo.z *= Math.exp(-e.deltaY * passo);
     limita();
-    alvo.x = mx - (e.clientX - cx) / (alvo.z * S);
-    alvo.y = my - (e.clientY - cy) / (alvo.z * SH);
+    alvo.x = mx - ex / (alvo.z * S);
+    alvo.y = my - ey / (alvo.z * SH);
     limita();
     if (dica && !dica.hidden) dica.hidden = true;
   }, { passive: false });
@@ -558,6 +552,15 @@
       menuLateral.setAttribute("inert", "");
     }
   }
+  /* escala de ecrã (2026-11-25): no computador, a página é desenhada a 1920×1080 e reduzida (ou ampliada)
+     proporcionalmente, para ficar igual em 1440×900, 1366×768, etc. — nada se encavalita */
+  function escala() {
+    var html = document.documentElement;
+    ESCALA = window.innerWidth > 900 ? Math.min(window.innerWidth / 1920, window.innerHeight / 1080) : 1;
+    html.style.zoom = ESCALA === 1 ? "" : ESCALA;
+    html.style.setProperty("--altura-ecra", (window.innerHeight / ESCALA) + "px");
+  }
+  escala();
   menuFixo();
   medir();
   /* o menu abre fixo, mas pode ser fechado (×) e reaberto (☰): o mapa reajusta-se à nova largura */
@@ -568,7 +571,7 @@
       if (!tel && painel.classList.contains("aberto")) alvo.ox = -Math.min(440, raiz.clientWidth) / 2;
     }, 420);
   }).observe(menuLateral, { attributes: true, attributeFilter: ["class"] });
-  window.addEventListener("resize", function () { medir(); if (!ativo && !raiz.classList.contains("explorar--abertura")) { var g = vistaGeral(); alvo.z = g.z; alvo.t = g.t; } });
+  window.addEventListener("resize", function () { escala(); medir(); if (!ativo && !raiz.classList.contains("explorar--abertura")) { var g = vistaGeral(); alvo.z = g.z; alvo.t = g.t; } });
   requestAnimationFrame(function (t) { ultimo = t; quadro(t); });
   /* sem introdução: o drone desce logo sobre o mapa */
   /* só começa quando a foto já carregou (assim os números nunca aparecem sobre o fundo vazio) */
