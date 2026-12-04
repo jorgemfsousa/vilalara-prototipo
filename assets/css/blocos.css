@@ -1961,7 +1961,7 @@ html:has(.home-slides) { scroll-snap-type: y mandatory; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(16px, 2.65vw, 38px);   /* o espaço entre cartões é igual na horizontal e na vertical */
-  padding: 0 4% clamp(120px, 14vw, 200px);
+  padding: 0 4% clamp(64px, 7vw, 110px);
 }
 .tratamento {
   position: relative;
@@ -3794,7 +3794,7 @@ html .cab-interior.cab--escuro .botao-link { --b-cor: var(--cor-preto-90); --b-i
 
 /* Intro sem título (Reservas): o texto fica na coluna da direita, onde estava; sem o recuo
    que o afastava do título e com menos espaço à volta da secção */
-.intro--sem-titulo { padding-block: clamp(88px, 10vw, 168px); }   /* mais branco em cima e em baixo (era até 100 px) */
+.intro--sem-titulo { padding-block: clamp(104px, 12vw, 200px); }   /* mais branco em cima e em baixo (era até 100 px) */
 .intro--sem-titulo .intro__texto { margin-top: 0; }
 @media (min-width: 901px) { .intro--sem-titulo .intro__texto { grid-column: 2; } }
 
@@ -4526,3 +4526,7 @@ body > .seta-transicao { display: none; }
 }
 /* 60 Aniversário: o último bloco não soma margem antes do rodapé (2026-12-05) */
 .revista #destaques > section:last-child { margin-bottom: 0; }
+
+/* Botões: ao passar o rato o texto inverte sempre (a cor da barra por zonas não se sobrepõe ao hover), 2026-12-05 */
+html body .botao-link:hover, html body .botao-link:focus-visible,
+html body .botao-contorno:hover, html body .botao-contorno:focus-visible { color: var(--b-inverso); }
