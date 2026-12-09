@@ -4579,3 +4579,23 @@ html body .botao-contorno:hover, html body .botao-contorno:focus-visible { color
 .inclui--tabela { --cor-titulos: var(--cor-preto-90); }
 /* palavra em Millionaire Script dentro do título dos banners de detalhe (ex.: CENTRO de FITNESS) (pedido do utilizador, 2026-12-09) */
 .hero-detalhe__texto h1 .intro__script { color: var(--cor-sobre-foto); font-size: 0.7em; font-weight: 400; text-transform: none; line-height: 0; margin: 0 0.08em; }
+
+/* ---------- Responsividade (revisão iPad/iPhone, 2026-12-09) ---------- */
+/* fotos das histórias: o "sangrar" para fora da coluna nunca passa da margem do ecrã (no iPad a página deslizava para o lado) */
+.artigo__foto { margin-inline: calc(-1 * clamp(0px, min(12vw, (100vw - 100%) / 2 - var(--margem-lateral)), 200px)); }
+@media (max-width: 700px) { .artigo__foto { margin-inline: 0; } }
+/* colagem do Our Heritage no iPad ao alto: usa o arranjo do telemóvel (com o desktop as fotos ficavam pequenas e soltas) */
+@media (min-width: 701px) and (max-width: 1100px) and (orientation: portrait) {
+  .pilha__foto { --cx: var(--xm); --cy: var(--ym); width: calc(var(--wm) * 0.66vw); }
+}
+/* filtros do Journal: no iPad ficam os 4 numa linha (a grelha 2×2 deixava as linhas divisórias desencontradas) */
+@media (min-width: 601px) and (max-width: 900px) {
+  .journal-menu ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .journal-menu li:nth-child(n+2) { border-left: 1px solid var(--cor-linha); }
+}
+@media (max-width: 600px) {
+  .journal-menu li:nth-child(3) { border-left: 0; }
+  .journal-menu li:nth-child(4) { border-left: 1px solid var(--cor-linha); }
+}
+/* rodapé no iPad deitado: o e-mail parte em vez de sair da coluna */
+.rodape__linha a[href^="mailto:"] { overflow-wrap: anywhere; }
