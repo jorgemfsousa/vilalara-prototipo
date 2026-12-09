@@ -4599,3 +4599,14 @@ html body .botao-contorno:hover, html body .botao-contorno:focus-visible { color
 }
 /* rodapé no iPad deitado: o e-mail parte em vez de sair da coluna */
 .rodape__linha a[href^="mailto:"] { overflow-wrap: anywhere; }
+/* rodapé no telemóvel em duas colunas: Contactos | Redes sociais, por baixo Sobre | Informação legal (pedido do utilizador, 2026-12-09) */
+@media (max-width: 700px) {
+  .rodape__linha:not(.rodape__linha--legal) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; }
+  .rodape__linha:not(.rodape__linha--legal) > div:nth-child(2),
+  .rodape__linha:not(.rodape__linha--legal) > div:nth-child(3) { order: 2; padding-top: 0; }
+  .rodape__linha:not(.rodape__linha--legal) > div:nth-child(4) { order: 1; }
+}
+/* homepage no telemóvel: sem a lista de categorias por cima do vídeo; as categorias abrem-se no menu dos 3 traços (pedido do utilizador, 2026-12-09) */
+@media (max-width: 700px) {
+  .menu-categorias { display: none; }
+}

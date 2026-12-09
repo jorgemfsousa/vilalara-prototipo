@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="https://use.typekit.net/ozg0foo.css"><!-- Adobe Fonts: Fact VF (projeto "Vilalara site prototipo Fact") -->
 <link rel="stylesheet" href="assets/css/tokens.css?v=20261203f">
 <link rel="stylesheet" href="assets/css/base.css?v=20261203f">
-<link rel="stylesheet" href="assets/css/blocos.css?v=20261209y">
-<link rel="stylesheet" href="assets/css/home-estatica.css?v=7">
+<link rel="stylesheet" href="assets/css/blocos.css?v=20261209za">
+<link rel="stylesheet" href="assets/css/home-estatica.css?v=10">
 </head>
 <body>
 
@@ -87,7 +87,12 @@
     <!-- Vídeo de fundo (sem som, em loop). O "poster" é o 1.º fotograma do próprio vídeo (sem salto quando começa). Usa a versão leve (home-leve.mp4: 1080p a 2,5 Mbps, 29 MB em vez de 52 MB) para arrancar depressa.
          Original: Imagens/Homepage/Vilalara 4K.mp4 → assets/video/home-leve.mp4 (1080p, sem áudio, 2,5 Mbps; cortado aos 92,4 s, antes do logótipo e do "www.vilalara.com" do fim). -->
     <figure class="slide__media" style="--foco: 50% 50%">
-      <video class="slide__video" src="assets/video/home-leve.mp4" poster="assets/img/home/01-home-video.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Vídeo do Vilalara: a praia, as falésias e o resort vistos do ar"></video>
+      <video class="slide__video" poster="assets/img/home/01-home-video.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Vídeo do Vilalara: a praia, as falésias e o resort vistos do ar">
+        <!-- ecrã ao alto (telemóvel, iPad ao alto): versão vertical do vídeo -->
+        <source src="assets/video/home-vertical.mp4" type="video/mp4" media="(orientation: portrait)">
+        <source src="assets/video/home-leve.mp4" type="video/mp4">
+      </video>
+      <script>if (matchMedia("(orientation: portrait)").matches) document.currentScript.previousElementSibling.poster = "assets/img/home/01-home-video-vertical.jpg";</script>
     </figure>
     <button class="video-pausa" type="button" data-video-pausa aria-pressed="false"><span class="sr-only">Pausar o vídeo</span></button>
     <div class="slide__texto">

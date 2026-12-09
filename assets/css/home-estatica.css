@@ -65,3 +65,16 @@ html.a-entrar-60 .cab-home { opacity: 0; transition: opacity 0.3s; }
 @media (max-width: 900px) and (max-height: 700px) {
   html.home-estatica .menu-categorias a { padding-block: 4px; font-size: 0.75rem; }
 }
+/* telemóvel (2026-12-09, pedido do utilizador): a lista de categorias deixa de aparecer por cima do vídeo; as categorias ficam no menu dos 3 traços */
+@media (max-width: 700px) {
+  html.home-estatica .menu-categorias { display: none; }
+}
+/* telemóvel (2026-12-09): título ao centro do ecrã; logo ao centro do topo, ☰ e PT à esquerda, Reservar à direita (como nas páginas interiores) */
+@media (max-width: 700px) {
+  html.home-estatica #home .slide__texto { top: 50%; bottom: auto; translate: 0 -50%; }
+  .cab-home__logo { position: absolute; left: 50%; translate: -50% 0; }
+  .cab-home__logo img { width: 104px; }
+  .cab-home .botao-menu { position: absolute; left: max(var(--margem-lateral), env(safe-area-inset-left, 0px)); }
+  .cab-home { justify-content: flex-end; }
+  .cab-home .idioma { position: absolute; left: calc(max(var(--margem-lateral), env(safe-area-inset-left, 0px)) + 46px); }   /* PT passa para a esquerda, ao lado do ☰, para não encostar ao logo */
+}
