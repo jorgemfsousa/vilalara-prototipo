@@ -4557,3 +4557,20 @@ html body .botao-contorno:hover, html body .botao-contorno:focus-visible { color
 .pilha__titulo, .pilha__titulo .intro__script { font-weight: 400; letter-spacing: 0.08em; }
 .pilha__titulo { top: 46%; }
 .pilha__titulo .intro__script::before { width: 0.8em; }
+
+/* Seletor de idioma sem retângulo de fundo (pedido do utilizador, 2026-12-09):
+   só as letras; por cima de fotografias ficam com uma sombra muito leve para se lerem */
+.idioma__lista,
+.cab-home .idioma__lista,
+.cab-interior .idioma__lista,
+.cab-interior--sobre-foto .idioma__lista {
+  background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.cab-home .idioma__lista button,
+.cab-interior--sobre-foto .idioma__lista button { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); }
+/* logótipo da homepage maior (pedido do utilizador, 2026-12-09): era clamp(100px, 8.6vw, 132px) */
+.cab-home__logo img { width: clamp(130px, 11.5vw, 180px); }
+/* a língua já escolhida não se repete na lista (pedido do utilizador, 2026-12-09) */
+.idioma__lista li:has(> button[aria-current="true"]) { display: none; }
+/* logótipo do menu lateral maior (pedido do utilizador, 2026-12-09): era clamp(100px, 8.6vw, 132px) */
+.painel__logo img { width: clamp(170px, 13.8vw, 220px); max-width: 100%; }
