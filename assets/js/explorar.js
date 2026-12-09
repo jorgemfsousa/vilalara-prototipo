@@ -139,6 +139,7 @@
   /* vista geral: enquadra o resort e a praia na área livre do ecrã (sem o painel, o cabeçalho e a barra) */
   var ZONA = { x0: 0.05, x1: 0.74, y0: 0.05, y1: 0.84 };
   var ZOOM_MAX_PX = 2550;   /* altura máxima da foto no ecrã, em px (o nível escolhido pelo utilizador) */
+  var zGeral = Infinity, estavaPerto = false;
   function vistaGeral() {
     var painelLargura = (!tel && painel && painel.classList.contains("aberto")) ? Math.min(440, raiz.clientWidth) : 0;
     var w = raiz.clientWidth - painelLargura, h = raiz.clientHeight - (tel ? 150 : 150);
@@ -147,6 +148,7 @@
     var cx = tel ? (ZONA.x0 + ZONA.x1) / 2 : 0.5;
     var meia = Math.max(cx - ZONA.x0, ZONA.x1 - cx);
     var z = Math.min(w * 0.96 / (2 * meia * S), h / ((ZONA.y1 - ZONA.y0) * SH));
+    zGeral = z;
     return { x: cx, y: (ZONA.y0 + ZONA.y1) / 2 + (tel ? 0.02 : 0.01), z: z, t: 0, r: 0 };
   }
   function medir() {
@@ -175,7 +177,7 @@
     ["x", "y", "z", "t", "r", "ox", "oy"].forEach(function (c) { cam[c] += (alvo[c] - cam[c]) * k; });
     /* deriva lenta, como um drone a pairar */
     var d = reduzido ? 0 : 1;
-    var dr = d * Math.sin(agora / 9000) * 0.9;
+    var dr = 0;   /* sem rodar (pedido do utilizador, 2026-12-09): a foto ficava de lado; a deriva é só um ligeiro deslize */
     var dx = d * Math.sin(agora / 13000) * 0.006;
     var dy = d * Math.cos(agora / 11000) * 0.005;
     var r = cam.r + dr;
@@ -185,6 +187,9 @@
       "rotateX(" + cam.t.toFixed(3) + "deg) rotateZ(" + r.toFixed(3) + "deg) scale(" + cam.z.toFixed(4) + ") " +
       "translate(" + (-(cam.x + dx) * S).toFixed(1) + "px," + (-(cam.y + dy) * SH).toFixed(1) + "px)";
     mapa.style.setProperty("--t", cam.t.toFixed(3) + "deg");
+    /* com zoom: sem véu no topo e cabeçalho branco (ver explorar.css) */
+    var perto = cam.z > zGeral * 1.08;
+    if (perto !== estavaPerto) { estavaPerto = perto; document.documentElement.classList.toggle("explorar-perto", perto); }
     mapa.style.setProperty("--r", r.toFixed(3) + "deg");
     /* cada círculo segue a sua âncora no mapa 3D, mas é desenhado plano: fica sempre redondo */
     var base = raiz.getBoundingClientRect(), H = (base.height / ESCALA) || 1, LW = base.width / ESCALA;
@@ -556,7 +561,7 @@
      proporcionalmente, para ficar igual em 1440×900, 1366×768, etc. — nada se encavalita */
   function escala() {
     var html = document.documentElement;
-    ESCALA = window.innerWidth > 900 ? Math.min(window.innerWidth / 1920, window.innerHeight / 1080) : 1;
+    ESCALA = 1;   /* desligada a pedido do utilizador (2026-12-09): a página deixa de escalar por igual; cada ecrã usa os tamanhos próprios */
     html.style.zoom = ESCALA === 1 ? "" : ESCALA;
     html.style.setProperty("--altura-ecra", (window.innerHeight / ESCALA) + "px");
   }

@@ -87,7 +87,9 @@
   position: absolute; inset: 0;
   pointer-events: none;
   /* vista de topo: véu claro no topo, para o cabeçalho escuro se ler sobre a foto */
+  /* vista de topo: véu claro no topo, para o cabeçalho escuro se ler sobre a foto */
   background: linear-gradient(to bottom, rgba(246, 241, 233, 0.85) 0%, rgba(246, 241, 233, 0) 16%);
+  transition: opacity 0.4s ease;
 }
 
 /* ---------- pontos (pinos) ---------- */
@@ -554,3 +556,17 @@ html.menu-fixo .veu-painel { display: none; }
 .explorar__pino:hover .explorar__chao,
 .explorar__pino:focus-within .explorar__chao,
 .explorar__ponto.ativo .explorar__chao { background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25); }
+
+/* Com zoom (pedido do utilizador, 2026-12-09): sem véu nem esbatido no topo, e Voltar + monograma a branco sobre a foto.
+   Na vista geral fica como antes (véu claro e cabeçalho escuro). A classe vem de explorar.js. */
+html.explorar-perto .explorar__neblina { opacity: 0; }
+html.explorar-perto .explorar__img {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(to bottom, #000 0, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(to bottom, #000 0, #000 90%, transparent 100%);
+}
+@media (min-width: 901px) {
+  html.explorar-perto .cab-interior .botao-voltar,
+  html.explorar-perto .cab-interior .botao-voltar.parte--escuro { color: var(--cor-sobre-foto); }
+  html.explorar-perto .cab-interior .cab-interior__monograma img,
+  html.explorar-perto .cab-interior .cab-interior__monograma.parte--escuro img { filter: brightness(0) invert(1); opacity: 1; }
+}
