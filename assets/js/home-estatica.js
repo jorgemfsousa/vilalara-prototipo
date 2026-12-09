@@ -2,7 +2,8 @@
    para a foto dela (por cima do vídeo); ao sair da barra volta o vídeo. Ao clicar, a foto já está
    no sítio do hero da página: sobe a faixa branca e a página abre sem salto. Só em computador. */
 (function () {
-  if (!window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matches) return;
+  // computador: o hero troca ao passar o rato; telemóvel/tablet: as categorias ficam em lista sobre o vídeo
+  // e, ao tocar, a foto aparece e a página abre com a mesma transição (2026-12-05)
   var html = document.documentElement;
   html.classList.add("home-estatica");
   window.scrollTo(0, 0);

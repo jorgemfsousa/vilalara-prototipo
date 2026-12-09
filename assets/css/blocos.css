@@ -1013,8 +1013,8 @@ html:has(.home-slides) { scroll-snap-type: y mandatory; }
   --margem-baixo: clamp(32px, 5.5svh, 64px);   /* espaço branco por baixo da foto e dos botões */
   --altura-foto: calc(100svh - var(--altura-barra) - 150px - var(--margem-baixo));   /* foto ocupa a altura toda até à margem de baixo, também em janelas mais estreitas */
   position: relative;
-  height: calc(var(--n) * 85vh);
-  height: calc(var(--n) * 85svh);
+  height: calc(var(--n) * 70vh);
+  height: calc(var(--n) * 70svh);
 }
 .tipologias__palco {
   position: sticky;
@@ -4530,3 +4530,30 @@ body > .seta-transicao { display: none; }
 /* Botões: ao passar o rato o texto inverte sempre (a cor da barra por zonas não se sobrepõe ao hover), 2026-12-05 */
 html body .botao-link:hover, html body .botao-link:focus-visible,
 html body .botao-contorno:hover, html body .botao-contorno:focus-visible { color: var(--b-inverso); }
+
+/* Journal: legendas dos cartões com o nome primeiro (negrito, escuro) e a categoria por baixo
+   (cinzento, leve); as capas e a página dos 60 anos ficam como estavam (2026-12-04). */
+.revista__composicao[data-revista] .rv:not(.rv--capa) .rv__titulo,
+.revista__resultado .rv .rv__titulo,
+.mais-historias .historia__titulo {
+  margin: 0; font-weight: 600; color: var(--cor-texto);
+}
+.revista__composicao[data-revista] .rv:not(.rv--capa) .rv__etiqueta,
+.revista__resultado .rv .rv__etiqueta,
+.mais-historias .historia__etiqueta {
+  margin: 2px 0 0; font-weight: 300; color: var(--cor-preto-70);
+}
+.revista__composicao[data-revista] .rv--faixa .rv__titulo,
+.revista__composicao[data-revista] .rv--faixa .rv__etiqueta { color: var(--cor-sobre-foto); }
+
+/* Our Heritage: "De 1966 — até hoje" numa só linha, mais pequeno; o traço passa a horizontal (2026-12-09) */
+.pilha__titulo { display: flex; align-items: center; font-size: clamp(1rem, 0.85rem + 0.4vw, 1.25rem); }
+.pilha__titulo .intro__script { display: inline-flex; align-items: center; }
+.pilha__titulo .intro__script::before { width: 2.2em; height: 1px; margin: 0 0.75em; }
+@media (max-width: 700px) { .pilha__titulo { font-size: 0.9375rem; } }
+.pilha__titulo .intro__script { line-height: inherit; margin: 0; padding-top: 0; transform: none; vertical-align: baseline; }
+.pilha__titulo .intro__script::before { width: 1.2em; margin: 0 1.1em; }
+/* título da pilha mais leve e mais espaçado (2026-12-09) */
+.pilha__titulo, .pilha__titulo .intro__script { font-weight: 400; letter-spacing: 0.08em; }
+.pilha__titulo { top: 46%; }
+.pilha__titulo .intro__script::before { width: 0.8em; }

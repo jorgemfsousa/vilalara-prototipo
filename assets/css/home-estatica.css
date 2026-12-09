@@ -43,3 +43,25 @@ html.a-entrar-60 .hero-troca__fundo { opacity: 1; }
 .hero-troca .hero-troca__selo { transition: opacity 0.7s ease, filter 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
 html.a-entrar-60 .hero-troca .hero-troca__selo { filter: brightness(0); opacity: 0.82; }
 html.a-entrar-60 .cab-home { opacity: 0; transition: opacity 0.3s; }
+
+/* =====================================================================
+   Telemóvel e tablet (2026-12-05): a mesma homepage estática.
+   As categorias ficam em lista por cima do vídeo (já não se escondem no ☰);
+   ao tocar numa, a foto dela aparece no hero e a página abre com a faixa.
+   ===================================================================== */
+@media (max-width: 900px) {
+  html.home-estatica .menu-categorias { display: block; }
+  html.home-estatica .menu-categorias ul { flex-direction: column; justify-content: flex-start; gap: 2px; }
+  html.home-estatica .menu-categorias a {
+    font-size: 0.8125rem; letter-spacing: 0.12em; padding-block: 7px;
+    text-decoration-color: transparent;
+  }
+  html.home-estatica .menu-categorias a[aria-current="true"] { text-decoration-color: transparent; }
+  /* o título sobe para o terço de cima, a lista fica em baixo */
+  html.home-estatica #home .slide__texto { top: calc(var(--altura-barra) + 9svh); bottom: auto; }
+  /* sombra mais forte em baixo para a lista se ler sobre qualquer fotograma */
+  html.home-estatica #home::after { background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 45%, transparent 70%); }
+}
+@media (max-width: 900px) and (max-height: 700px) {
+  html.home-estatica .menu-categorias a { padding-block: 4px; font-size: 0.75rem; }
+}

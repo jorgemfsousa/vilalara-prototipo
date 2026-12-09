@@ -319,7 +319,7 @@
     // Cada tipologia fica parada um pouco antes de deslizar para a seguinte
     function suavizar(x) {
       var seg = Math.floor(x), f = x - seg;
-      var t = Math.min(1, Math.max(0, (f - 0.35) / 0.65));
+      var t = Math.min(1, Math.max(0, (f - 0.12) / 0.76));   // pausa curta (era 35%: a página descia sem nada mexer)
       t = t * t * (3 - 2 * t);
       return seg + t;
     }
@@ -341,27 +341,44 @@
       }
     }
 
+    // 2026-12-09: scroll fluido — a pista segue o scroll com uma interpolação suave (sem travões nem íman)
+    var alvoX = 0, atualX = null, aAnimar = false;
     function lerScroll() {
       var p = Math.min(1, Math.max(0, -bloco.getBoundingClientRect().top / percurso()));
       var x = p * (n - 1);
-      var xs = reduzMovimento ? Math.round(x) : suavizar(x);
-      pista.style.setProperty("--x", xs.toFixed(4));
-      ativar(Math.round(xs));
+      alvoX = reduzMovimento ? Math.round(x) : suavizar(x);
+      ativar(Math.round(alvoX));
+      if (atualX === null || reduzMovimento) { atualX = alvoX; pista.style.setProperty("--x", atualX.toFixed(4)); return; }
+      if (!aAnimar) { aAnimar = true; requestAnimationFrame(animar); }
+    }
+    function animar() {
+      atualX += (alvoX - atualX) * 0.22;
+      if (Math.abs(alvoX - atualX) < 0.0005) { atualX = alvoX; aAnimar = false; }
+      pista.style.setProperty("--x", atualX.toFixed(4));
+      if (aAnimar) requestAnimationFrame(animar);
     }
 
-    var pedido = false;
-    window.addEventListener("scroll", function () {
-      if (pedido) return;
-      pedido = true;
-      requestAnimationFrame(function () { lerScroll(); pedido = false; });
-    }, { passive: true });
+    window.addEventListener("scroll", lerScroll, { passive: true });
     window.addEventListener("resize", lerScroll);
     lerScroll();
 
+    // (2026-12-09) deslocação própria, mais rápida que o "smooth" do browser (~450 ms, abranda no fim);
+    // pára logo se a pessoa voltar a mexer na roda ou no ecrã
+    var animScroll = null;
+    function pararAnim() { if (animScroll) { cancelAnimationFrame(animScroll); animScroll = null; } }
+    ["wheel", "touchstart", "keydown"].forEach(function (ev) { window.addEventListener(ev, pararAnim, { passive: true }); });
     function irPara(k) {
       var topo = bloco.getBoundingClientRect().top + window.scrollY;
-      var destino = n > 1 ? (k / (n - 1)) * percurso() : 0;
-      window.scrollTo({ top: Math.round(topo + destino) + 1, behavior: reduzMovimento ? "auto" : "smooth" });
+      var destino = Math.round(topo + (n > 1 ? (k / (n - 1)) * percurso() : 0)) + 1;
+      pararAnim();
+      if (reduzMovimento) { window.scrollTo({ top: destino, behavior: "instant" }); return; }
+      var inicio = window.scrollY, dist = destino - inicio, t0 = performance.now(), dur = 450;
+      if (Math.abs(dist) < 2) return;
+      (function passo(agora) {
+        var t = Math.min(1, (agora - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+        window.scrollTo({ top: inicio + dist * e, behavior: "instant" });
+        animScroll = t < 1 ? requestAnimationFrame(passo) : null;
+      })(t0);
     }
 
     botoes.forEach(function (b) {
@@ -391,10 +408,12 @@
       }, 60);
     }
 
+    // (2026-12-09) Sem travão (cada gesto da roda avançava só uma tipologia e prendia o scroll); fica o íman (pedido do utilizador).
     // "Íman": quando o scroll para a meio de dois quartos, completa o
     // movimento até ao quarto seguinte (ou anterior, se estava a subir).
     var ultimoY = window.scrollY, direcao = 1, temporizador = null;
     function imantar() {
+      if (animScroll) return;                          // já está a completar o movimento
       var topoBloco = bloco.getBoundingClientRect().top;
       var p = -topoBloco / percurso();
       if (p <= 0.001 || p >= 0.999) return;           // fora do bloco: scroll normal
@@ -409,39 +428,11 @@
       var y = window.scrollY;
       if (y !== ultimoY) direcao = y > ultimoY ? 1 : -1;
       ultimoY = y;
-      if (temFimDeScroll) return;
+      if (animScroll) return;
       clearTimeout(temporizador);
-      temporizador = setTimeout(imantar, 160);
+      temporizador = setTimeout(imantar, 90);         // íman mais rápido: atua ~0,1 s depois de o scroll parar
     }, { passive: true });
     if (temFimDeScroll) window.addEventListener("scrollend", imantar);
-
-    // Travão: com o bloco fixo no ecrã, cada gesto da roda/trackpad avança UMA tipologia.
-    // A inércia do trackpad (muitos eventos seguidos) é ignorada até parar, para não saltar duas.
-    // No primeiro quarto a subir e no último a descer, o scroll volta a ser normal (sai do bloco).
-    var trancado = false, fimMinimo = 0, fimInercia = 0, destino = 0;
-    function preso() {
-      var r = bloco.getBoundingClientRect();
-      return r.top <= 2 && r.bottom >= window.innerHeight - 2;
-    }
-    window.addEventListener("wheel", function (e) {
-      if (n < 2 || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-      var agora = performance.now();
-      if (trancado) {
-        var emInercia = agora < fimInercia;
-        fimInercia = agora + 160;                       // cada evento prolonga a inércia
-        if (agora < fimMinimo || emInercia) { e.preventDefault(); return; }
-      }
-      trancado = false;
-      if (!preso() || Math.abs(e.deltaY) < 2) return;
-      var dir = e.deltaY > 0 ? 1 : -1;
-      var base = atual < 0 ? 0 : atual;
-      var k = base + dir;
-      if (k < 0 || k > n - 1) return;                   // saída do bloco: scroll normal
-      e.preventDefault();
-      destino = k; trancado = true;
-      fimMinimo = agora + (reduzMovimento ? 250 : 750); fimInercia = agora + 160;
-      irPara(k);
-    }, { passive: false });
   });
 
   /* ---------- 2d-bis. Botão "Ver suíte"/"Ver restaurante" → a foto cresce até ao ecrã inteiro e abre o quarto ---------- */
