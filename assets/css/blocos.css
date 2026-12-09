@@ -4566,11 +4566,16 @@ html body .botao-contorno:hover, html body .botao-contorno:focus-visible { color
 .cab-interior--sobre-foto .idioma__lista {
   background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
 }
-.cab-home .idioma__lista button,
-.cab-interior--sobre-foto .idioma__lista button { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); }
+/* sem sombra nem caixa à volta (pedido do utilizador: "não quero nada"); o foco fica marcado só pelo sublinhado */
+.idioma button { text-shadow: none; }
+.idioma button:focus-visible { outline: none; }
 /* logótipo da homepage maior (pedido do utilizador, 2026-12-09): era clamp(100px, 8.6vw, 132px) */
 .cab-home__logo img { width: clamp(130px, 11.5vw, 180px); }
 /* a língua já escolhida não se repete na lista (pedido do utilizador, 2026-12-09) */
 .idioma__lista li:has(> button[aria-current="true"]) { display: none; }
 /* logótipo do menu lateral maior (pedido do utilizador, 2026-12-09): era clamp(100px, 8.6vw, 132px) */
-.painel__logo img { width: clamp(170px, 13.8vw, 220px); max-width: 100%; }
+.painel__logo img { width: clamp(130px, 11.5vw, 180px); max-width: 100%; }   /* igual ao logo da homepage */
+/* tabela branca nas páginas Wellness: o título herdava o bege claro do tema escuro; fica no cinzento dos títulos (K90) (pedido do utilizador, 2026-12-09) */
+.inclui--tabela { --cor-titulos: var(--cor-preto-90); }
+/* palavra em Millionaire Script dentro do título dos banners de detalhe (ex.: CENTRO de FITNESS) (pedido do utilizador, 2026-12-09) */
+.hero-detalhe__texto h1 .intro__script { color: var(--cor-sobre-foto); font-size: 0.7em; font-weight: 400; text-transform: none; line-height: 0; margin: 0 0.08em; }
