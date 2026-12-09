@@ -4610,3 +4610,9 @@ html body .botao-contorno:hover, html body .botao-contorno:focus-visible { color
 @media (max-width: 700px) {
   .menu-categorias { display: none; }
 }
+
+/* Menu (☰) no telemóvel: logo mais abaixo e ligeiramente maior */
+@media (max-width: 700px) {
+  .painel__topo { padding-top: 26px; align-items: center; }
+  .painel__logo img { width: 160px; }
+}
