@@ -176,11 +176,7 @@ html .hero-restaurante::before,
 
 /* ---------- Regra 8 · Tamanhos e cinzentos mínimos ---------- */
 /* (os tamanhos abaixo de 12 px foram subidos nos próprios ficheiros: blocos.css e explorar.css) */
-.rodape h2,
-.rodape__nota,
-.rodape__legal,
-.rodape__copyright { font-size: 0.8125rem; opacity: 1; }
-.rodape__linha > div:has(> h2.sr-only) { padding-top: calc(0.8125rem * 1.45 + 14px); }
+/* rodapé: reposto como estava (pedido do utilizador, 2026-12-23): os tamanhos e a opacidade originais ficam no blocos.css */
 .painel__sub a { font-size: 0.8125rem; }
 .painel__sub > .painel__grupo,
 .painel__sub > .painel__favoritos > a { font-size: 0.75rem; opacity: 1; }

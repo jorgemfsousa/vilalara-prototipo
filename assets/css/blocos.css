@@ -524,13 +524,13 @@ html:has(.home-slides) { scroll-snap-type: y mandatory; }
 }
 .rodape ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 /* colunas sem título visível (Sobre, Informação legal): descem a altura do título para alinharem com o telefone e o Instagram */
-.rodape__linha > div:has(> h2.sr-only) { padding-top: calc(0.75rem * 1.45 + 14px); }
+.rodape__linha > div:has(> h2.sr-only) { padding-top: calc(0.65625rem * 1.45 + 14px); }
 .rodape p { margin: 0 0 10px; }
 .rodape a { text-decoration: none; }
 .rodape a:hover, .rodape a:focus-visible { text-decoration: underline; text-underline-offset: 0.25em; }
-.rodape__nota { font-size: 0.75rem; opacity: 0.85; max-width: 26ch; }
-.rodape__legal { font-size: 0.75rem; opacity: 0.85; max-width: 72ch; }
-.rodape__copyright { font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.85; }
+.rodape__nota { font-size: 0.65625rem; opacity: 0.85; max-width: 26ch; }
+.rodape__legal { font-size: 0.65625rem; opacity: 0.85; max-width: 72ch; }
+.rodape__copyright { font-size: 0.625rem; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.85; }
 .rodape__vazio { min-height: 1px; }
 
 
