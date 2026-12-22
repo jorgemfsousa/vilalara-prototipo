@@ -195,7 +195,9 @@
     var pedidoCor = false;
     window.addEventListener("scroll", function () {
       if (pedidoCor) return; pedidoCor = true;
-      requestAnimationFrame(function () { corDaBarra(); pedidoCor = false; });
+      // (2026-12-22) uma leitura a cada 80 ms chega: a leitura obriga o browser a medir a página e, feita
+      // a cada fotograma, fazia o scroll engasgar
+      setTimeout(function () { requestAnimationFrame(function () { corDaBarra(); pedidoCor = false; }); }, 80);
     }, { passive: true });
     window.addEventListener("resize", corDaBarra);
     window.addEventListener("load", corDaBarra);
@@ -354,6 +356,19 @@
     if (!pista || !n) return;
     bloco.style.setProperty("--n", n);
     var atual = -1;
+    // (2026-12-22) as fotos dos outros separadores só carregavam quando entravam no ecrã, e a troca engasgava:
+    // carregam todas assim que o bloco se aproxima, e ficam já prontas a desenhar
+    if ("IntersectionObserver" in window) {
+      var obsFotos = new IntersectionObserver(function (es) {
+        if (!es.some(function (x) { return x.isIntersecting; })) return;
+        obsFotos.disconnect();
+        bloco.querySelectorAll("img").forEach(function (im) {
+          im.loading = "eager";
+          if (im.decode) im.decode().catch(function () {});
+        });
+      }, { rootMargin: "100% 0px" });
+      obsFotos.observe(bloco);
+    }
 
     function percurso() { return Math.max(1, bloco.offsetHeight - window.innerHeight); }
 
@@ -455,13 +470,17 @@
     var ultimoY = window.scrollY, direcao = 1, temporizador = null;
     function imantar() {
       if (animScroll) return;                          // já está a completar o movimento
+      var yAgora = window.scrollY;                     // (2026-12-22) o sentido é lido aqui também: o fim do scroll pode chegar antes do último evento
+      if (yAgora !== ultimoY) { direcao = yAgora > ultimoY ? 1 : -1; ultimoY = yAgora; }
       var topoBloco = bloco.getBoundingClientRect().top;
       var p = -topoBloco / percurso();
       if (p <= 0.001 || p >= 0.999) return;           // fora do bloco: scroll normal
       var x = p * (n - 1);
       var base = Math.floor(x), f = x - base;
       if (f < 0.01 || f > 0.99) return;               // já está num quarto
-      var alvo = direcao > 0 ? (f > 0.12 ? base + 1 : base) : (f < 0.88 ? base : base + 1);
+      // (2026-12-22) segue sempre o sentido do gesto: antes, um gesto curto (menos de 12% do caminho, ~65 px)
+      // era puxado de volta ao mesmo quarto e a página parecia presa
+      var alvo = direcao > 0 ? (f > 0.03 ? base + 1 : base) : (f < 0.97 ? base : base + 1);
       irPara(Math.min(n - 1, Math.max(0, alvo)));
     }
     var temFimDeScroll = "onscrollend" in window;
@@ -471,7 +490,7 @@
       ultimoY = y;
       if (animScroll) return;
       clearTimeout(temporizador);
-      temporizador = setTimeout(imantar, 90);         // íman mais rápido: atua ~0,1 s depois de o scroll parar
+      temporizador = setTimeout(imantar, 140);         // íman mais rápido: atua ~0,1 s depois de o scroll parar
     }, { passive: true });
     if (temFimDeScroll) window.addEventListener("scrollend", imantar);
   });
@@ -567,7 +586,7 @@
   var blocoAreas = document.querySelector(".areas, .linhas");
   if (blocoAreas) {
     var areas = Array.prototype.slice.call(blocoAreas.querySelectorAll(".area"));
-    var bloqueado = false, yAreas = window.scrollY, direcao = 1, esperaFim;
+    var bloqueado = false, yAreas = window.scrollY, direcao = 1, esperaFim, ultimaRoda = 0, ultimaForca = 0, ultimoSalto = 0;
     var noTelemovel = function () { return window.matchMedia("(max-width: 900px)").matches; };
     var topoDe = function (a) { return a.getBoundingClientRect().top + window.scrollY; };
     var maisPerto = function () {
@@ -598,7 +617,14 @@
       var alvo = (Math.abs(t) > 4 && (d > 0 ? t > 0 : t < 0)) ? k : k + d;   // primeiro ajusta, depois avança
       if (alvo < 0 || alvo >= areas.length) return;         // saída pelo topo ou pelo fim: livre
       e.preventDefault();
-      if (!bloqueado) irParaArea(alvo);
+      // (2026-12-22) a inércia do trackpad continua a enviar eventos depois de o dedo sair; sem isto,
+      // um só gesto podia saltar duas áreas ou deixar a página presa a meio
+      var agora = performance.now(), forca = Math.abs(e.deltaY);
+      var novoGesto = agora - ultimaRoda > 160 || forca > ultimaForca * 1.6 + 4 || agora - ultimoSalto > 1500;
+      ultimaRoda = agora; ultimaForca = forca;
+      if (bloqueado || !novoGesto) return;
+      ultimoSalto = agora;
+      irParaArea(alvo);
     }, { passive: false });
 
     // toque, teclado e barra de scroll: quando o scroll para, encaixa na área mais próxima
@@ -1425,7 +1451,11 @@
     var t = performance.now();
     if (t - ultimaVez > 90) { ultimaVez = t; verFundo(); }
   }, { passive: true });
-  window.addEventListener("scroll", function () { verFundo(); }, { passive: true });
+  var esperaFundo = null;                                           /* (2026-12-22) durante o scroll lê no máximo de 150 em 150 ms */
+  window.addEventListener("scroll", function () {
+    if (esperaFundo) return;
+    esperaFundo = setTimeout(function () { esperaFundo = null; verFundo(); }, 150);
+  }, { passive: true });
   setInterval(verFundo, 400);                                       /* vídeos e diapositivos mudam por baixo */
   requestAnimationFrame(desenha);
 })();

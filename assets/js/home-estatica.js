@@ -23,7 +23,10 @@
     var img = slide && slide.querySelector(".slide__media img");
     if (!img) return;
     var f = document.createElement("img");
+    f.decoding = "async";
     f.src = img.getAttribute("src");
+    // (2026-12-22) fica já pronta a desenhar: sem isto a primeira troca de cada foto engasgava
+    if (f.decode) f.decode().catch(function () {});
     f.alt = "";
     f.style.objectPosition = (slide.querySelector(".slide__media").style.getPropertyValue("--foco") || "50% 50%").trim();
     camada.appendChild(f);
