@@ -28,6 +28,19 @@
     f.style.objectPosition = (slide.querySelector(".slide__media").style.getPropertyValue("--foco") || "50% 50%").trim();
     camada.appendChild(f);
     fotos[id] = { img: f, faixa: slide.hasAttribute("data-landing-faixa") };
+    // Leitura (2026-12-22): ao passar o rato aparece o nome da secção e a frase do topo da página dela
+    // (os mesmos textos e a mesma posição do banner da página, por isso a entrada continua sem salto)
+    if (id !== "60-aniversario") {
+      var nome = slide.getAttribute("data-landing-nome") || a.textContent;
+      var tit = slide.getAttribute("data-landing-titulo"), scr = slide.getAttribute("data-landing-script");
+      var leg = document.createElement("div");
+      leg.className = "hero-troca__legenda";
+      leg.innerHTML = '<p class="hero-quarto__nome"></p>' + (tit ? '<p class="hero-quarto__titulo">' + tit + (scr ? ' <span class="intro__script">' + scr + '</span>' : '') + '</p>' : '');
+      leg.firstChild.innerHTML = nome;
+      if (!slide.hasAttribute("data-landing-faixa")) leg.style.top = "50svh";
+      camada.appendChild(leg);
+      fotos[id].legenda = leg;
+    }
     // 60.º Aniversário: o selo aparece a branco no mesmo sítio onde está dentro da página
     if (id === "60-aniversario") {
       var selo = document.createElement("img");
@@ -43,14 +56,14 @@
   function mostra(id) {
     if (aAbrir || !fotos[id]) return;
     clearTimeout(saida);
-    Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.toggle("ativa", k === id); if (fotos[k].selo) fotos[k].selo.classList.toggle("ativa", k === id); });
+    Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.toggle("ativa", k === id); if (fotos[k].selo) fotos[k].selo.classList.toggle("ativa", k === id); if (fotos[k].legenda) fotos[k].legenda.classList.toggle("ativa", k === id); });
     html.classList.add("a-escolher");
   }
   function esconde() {
     if (aAbrir) return;
     // pequena espera: ao passar de uma categoria para a seguinte não pisca o vídeo
     saida = setTimeout(function () {
-      Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.remove("ativa"); if (fotos[k].selo) fotos[k].selo.classList.remove("ativa"); });
+      Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.remove("ativa"); if (fotos[k].selo) fotos[k].selo.classList.remove("ativa"); if (fotos[k].legenda) fotos[k].legenda.classList.remove("ativa"); });
       html.classList.remove("a-escolher");
     }, 120);
   }
@@ -102,7 +115,7 @@
     aAbrir = false;
     html.classList.remove("a-entrar", "a-escolher", "a-entrar-60");
     document.querySelectorAll(".hero-troca__fundo").forEach(function (f) { f.remove(); });
-    Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.remove("ativa"); if (fotos[k].selo) fotos[k].selo.classList.remove("ativa"); });
+    Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.remove("ativa"); if (fotos[k].selo) fotos[k].selo.classList.remove("ativa"); if (fotos[k].legenda) fotos[k].legenda.classList.remove("ativa"); });
     document.querySelectorAll(".faixa-teste").forEach(function (f) { f.remove(); });
   });
 })();

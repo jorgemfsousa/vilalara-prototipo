@@ -1,0 +1,258 @@
+/* =====================================================================
+   LEITURA (2026-12-22)
+   Correções da auditoria "Leitura do site: o que o visitante não consegue ver"
+   (16/12/2026). Tudo o que essa auditoria pede está neste ficheiro, pela ordem
+   das oito regras, para ser fácil afinar ou desligar uma regra de cada vez.
+   Carrega depois de todos os outros CSS. Os estados do cabeçalho
+   (cab--sobre-foto, cab--solida) são postos pelo site.js.
+   ===================================================================== */
+
+:root {
+  --leitura-veu: 30, 24, 20;            /* castanho muito escuro dos véus e sombras */
+  --cor-ano-inativo: #6b6a6a;           /* regra 8: nunca mais claro do que K70 sobre branco (era #c9c4bc) */
+  --cor-inativo: #6b6a6a;               /* idem, separadores das suítes (era #c6c6c6) */
+  --tam-menu: 0.8125rem;                /* regra 8: menus a 13 px (era 11) */
+}
+.tema-escuro { --cor-inativo: #9a8f86; }   /* no fundo chocolate o cinzento escuro não se lia */
+
+
+/* ---------- Regra 1 · Véu atrás do cabeçalho, só sobre fotografia ---------- */
+.cab-interior::before,
+.cab-home::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 150px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    rgba(var(--leitura-veu), 0.52) 0%,
+    rgba(var(--leitura-veu), 0.40) 28%,
+    rgba(var(--leitura-veu), 0.22) 56%,
+    rgba(var(--leitura-veu), 0.08) 80%,
+    rgba(var(--leitura-veu), 0) 100%);
+  opacity: 0;
+  transition: opacity 350ms var(--curva);
+}
+.cab-interior.cab--sobre-foto::before,
+.a-abrir .cab-transicao::before,
+.cab-home:not(.cab--solida)::before { opacity: 1; }
+
+
+/* ---------- Regra 2 · Cabeçalho sólido fora da fotografia ---------- */
+.cab-interior,
+.cab-home {
+  transition: background-color 350ms var(--curva), border-color 350ms var(--curva), color 350ms var(--curva), height 350ms var(--curva);
+}
+html .cab-interior.cab--solida,
+html .cab-home.cab--solida {
+  background: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-linha);
+  color: var(--cor-texto);
+}
+html .cab-interior.cab--solida { height: calc(clamp(60px, 5.2vw, 76px) + env(safe-area-inset-top, 0px)); }
+html .cab-home.cab--solida { padding-bottom: clamp(12px, 1.4vw, 18px); padding-top: calc(clamp(12px, 1.4vw, 18px) + env(safe-area-inset-top, 0px)); }
+/* uma só cor para todos os elementos */
+html .cab-interior.cab--solida .cab-interior__monograma img { filter: brightness(0); opacity: 0.85; }
+html.tema-escuro .cab-interior.cab--solida .cab-interior__monograma img { filter: brightness(0) invert(0.9); opacity: 1; }
+html .cab-home.cab--solida .cab-home__logo img { content: url("../img/marca/logo-castanho.png"); }
+/* sobre a fotografia: tudo branco (o véu garante a leitura) */
+html .cab-interior.cab--sobre-foto { color: var(--cor-sobre-foto); }
+
+
+/* ---------- Regra 3 · Reservar em pílula ---------- */
+.cab-acoes > .botao-link {
+  position: relative;
+  margin-inline: 0;
+  padding: 0.62em 1.5em 0.56em;
+  border: 1px solid currentColor;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cab-acoes > .botao-link::after { content: ""; position: absolute; inset: -6px -2px; }   /* zona de toque de 44 px sem engordar a pílula */
+html .cab--solida .cab-acoes > .botao-link {
+  --b-cor: #fff; --b-inverso: var(--cor-castanho-marca);
+  background: var(--cor-castanho-marca);
+  border-color: var(--cor-castanho-marca);
+  color: #fff;
+}
+html body .cab--solida .cab-acoes > .botao-link:hover,
+html body .cab--solida .cab-acoes > .botao-link:focus-visible { background: transparent; color: var(--cor-castanho-marca); }
+html.tema-escuro .cab--solida .cab-acoes > .botao-link {
+  --b-cor: var(--cor-wellness-fundo); --b-inverso: var(--cor-cartao-claro);
+  background: var(--cor-cartao-claro);
+  border-color: var(--cor-cartao-claro);
+  color: var(--cor-wellness-fundo);
+}
+html.tema-escuro body .cab--solida .cab-acoes > .botao-link:hover,
+html.tema-escuro body .cab--solida .cab-acoes > .botao-link:focus-visible { background: transparent; color: var(--cor-cartao-claro); }
+
+
+/* ---------- Regra 4 · Idiomas à vista ---------- */
+.idioma__botao,
+.idioma__lista button { opacity: 1; }
+.idioma__botao { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; margin: -10px -8px; }
+/* seta pequena: diz que há mais línguas */
+.idioma__botao::after {
+  content: "";
+  width: 5px; height: 5px; margin-top: -3px;
+  border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.idioma__lista button { min-width: 44px; min-height: 36px; }
+@media (min-width: 1001px) {
+  /* computador: as cinco línguas lado a lado, a atual sublinhada */
+  .idioma .idioma__botao { display: none; }
+  .idioma .idioma__lista,
+  .idioma .idioma__lista[hidden] {
+    display: flex; position: static; transform: none; animation: none;
+    gap: clamp(2px, 0.5vw, 8px); padding: 0;
+  }
+  .idioma__lista li:has(> button[aria-current="true"]) { display: block; }
+  .idioma__lista button { min-width: 0; min-height: 44px; padding: 4px 5px; }
+  .idioma__lista button[aria-current="true"] { text-decoration-color: currentColor; }
+}
+
+
+/* ---------- Regra 5 · Ícones e zonas de toque ---------- */
+.botao-menu { width: 44px; height: 44px; margin: -14px -14px -14px -11px; }
+.botao-menu .tracos,
+.botao-menu .tracos::before,
+.botao-menu .tracos::after { width: 22px; height: 1.5px; }
+.botao-menu .tracos::before { top: -6.5px; }
+.botao-menu .tracos::after { top: 6.5px; }
+.botao-voltar { opacity: 1; min-height: 44px; margin-block: -10px; padding-inline: 6px; }
+.cab-interior__monograma { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+.cab-interior__monograma img { height: clamp(24px, 2vw, 30px); }
+.painel__fechar { min-width: 44px; min-height: 44px; }
+
+
+/* ---------- Regra 6 · Títulos dos banners: a própria fotografia escurece ----------
+   (2026-12-22, pedido do utilizador: a mancha atrás do título notava-se. Agora não há mancha nenhuma:
+   a fotografia inteira baixa de brilho por igual e as letras têm só um halo muito largo e leve,
+   que não se vê como sombra.) Para afinar: --leitura-brilho (1 = foto original). */
+:root { --leitura-brilho: 0.74; }
+.hero-quarto__texto::before,
+.hero-detalhe__texto::before,
+html .hero-restaurante::before,
+#home .slide__texto::before { content: none; }
+.slide.landing .slide__media img,
+.hero-troca > img:not(.hero-troca__selo) { filter: brightness(var(--leitura-brilho)); }
+/* as fotos que já tinham véu próprio (Journal, etc.) ficam com o mesmo escurecimento das outras, sem somar os dois */
+.landing--escurecida .slide__media::after { content: none; }
+.hero-quarto__texto,
+.hero-detalhe__texto,
+.hero-troca__legenda,
+#home .slide__texto { text-shadow: 0 0 42px rgba(var(--leitura-veu), 0.38), 0 0 14px rgba(var(--leitura-veu), 0.22); }
+.hero-restaurante__logo { filter: brightness(0) invert(1) drop-shadow(0 0 22px rgba(var(--leitura-veu), 0.4)); }
+/* frase de apoio: 16 px, peso normal */
+.exp-hero__frase { font-size: 1rem; font-weight: 400; line-height: 1.45; }
+.hero-quarto__nome { font-weight: 400; }
+
+
+/* ---------- Regra 7 · Texto sobre cartões e painéis ---------- */
+.tratamento p,
+.tratamentos .tratamento p,
+.detalhe-painel p {
+  color: #fff; opacity: 1;
+  font-size: 0.875rem; font-weight: 400;
+  text-shadow: 0 1px 16px rgba(var(--leitura-veu), 0.6), 0 0 3px rgba(var(--leitura-veu), 0.35);
+}
+.tratamento h2,
+.detalhe-painel h3 { text-shadow: 0 1px 18px rgba(var(--leitura-veu), 0.5); }
+@media (max-width: 700px) {
+  .tratamento p, .tratamentos .tratamento p { font-size: 0.8125rem; }
+}
+/* duração e preço: leem-se tão bem como o nome do tratamento */
+.detalhe-painel__rodape {
+  color: #fff;
+  font-family: var(--fonte-titulos);
+  font-size: 1rem; font-weight: 500; letter-spacing: 0.04em;
+  text-shadow: 0 1px 16px rgba(var(--leitura-veu), 0.6), 0 0 3px rgba(var(--leitura-veu), 0.35);
+}
+
+
+/* ---------- Regra 8 · Tamanhos e cinzentos mínimos ---------- */
+/* (os tamanhos abaixo de 12 px foram subidos nos próprios ficheiros: blocos.css e explorar.css) */
+.rodape h2,
+.rodape__nota,
+.rodape__legal,
+.rodape__copyright { font-size: 0.8125rem; opacity: 1; }
+.rodape__linha > div:has(> h2.sr-only) { padding-top: calc(0.8125rem * 1.45 + 14px); }
+.painel__sub a { font-size: 0.8125rem; }
+.painel__sub > .painel__grupo,
+.painel__sub > .painel__favoritos > a { font-size: 0.75rem; opacity: 1; }
+/* "Scroll" por baixo da primeira imagem: 12 px, na cor principal */
+.landing--com-faixa .seta-scroll { color: var(--cor-preto-90); }
+.landing--com-faixa .seta-scroll::after { font-size: 0.75rem; letter-spacing: 0.16em; }
+.tema-escuro .landing--com-faixa .seta-scroll { color: var(--cor-texto); opacity: 1; }
+
+
+/* ---------- Página inicial · menu inferior (pergunta 9) ---------- */
+@media (min-width: 901px) {
+  .menu-categorias a { font-size: 0.8125rem; }
+  /* véu de baixo para cima (66% → 0% em 190 px): o menu deixa de depender do fotograma do vídeo */
+  html.home-estatica #home::after {
+    background: linear-gradient(to top,
+      rgba(var(--leitura-veu), 0.66) 0,
+      rgba(var(--leitura-veu), 0.46) 60px,
+      rgba(var(--leitura-veu), 0.2) 125px,
+      rgba(var(--leitura-veu), 0) 190px);
+  }
+}
+@media (min-width: 901px) and (max-width: 1360px) {
+  .menu-categorias ul { gap: 12px; }
+  .menu-categorias a { letter-spacing: 0.06em; }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  /* janelas médias: em vez de encolher a letra para 10 px, o menu passa a duas linhas de cinco */
+  .menu-categorias ul { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 2px 16px; }
+  .menu-categorias li:nth-child(5n+1) { justify-self: start; }
+  .menu-categorias li { justify-self: center; }
+  .menu-categorias li:nth-child(5n) { justify-self: end; }
+}
+/* ao passar o rato numa categoria: nome e frase da secção sobre a fotografia (os mesmos do topo da página) */
+.hero-troca__legenda {
+  position: absolute; z-index: 3;
+  left: 50%; top: 43svh;
+  transform: translate(-50%, -50%);
+  display: grid; justify-items: center; text-align: center;
+  width: max-content; max-width: calc(100% - 2 * var(--margem-lateral));
+  color: var(--cor-sobre-foto);
+  opacity: 0; transition: opacity 0.5s ease;
+}
+.hero-troca__legenda.ativa { opacity: 1; }
+.hero-troca__legenda .hero-quarto__nome:last-child { margin-bottom: 0; }
+/* o botão dos cookies deixa de ficar encostado ao "Journal": sobe acima do menu */
+@media (min-width: 901px) {
+  html.home-estatica .privacidade-bola { bottom: calc(clamp(24px, 3.4vw, 48px) + 64px); transition: bottom var(--duracao) var(--curva); }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  html.home-estatica .privacidade-bola { bottom: calc(clamp(24px, 3.4vw, 48px) + 92px); }
+}
+
+/* ---------- Telemóvel: a pílula do Reservar mais compacta, para não encostar ao logótipo ---------- */
+@media (max-width: 700px) {
+  .cab-acoes > .botao-link { padding: 0.62em 1.05em 0.56em; font-size: 0.75rem; letter-spacing: 0.07em; }
+  .cab-acoes { gap: 12px; }
+}
+
+/* ---------- Ecrãs de toque: cartões com texto sempre visível sobre a fotografia ----------
+   (em computador o texto só aparece ao passar o rato, sobre a foto desfocada; no telemóvel fica
+   sempre à vista, por isso a fotografia escurece por igual para as letras brancas se lerem) */
+@media (hover: none) {
+  .cartao::after { background: rgba(var(--leitura-veu), 0.48); }
+  .cartao p { font-weight: 400; line-height: 1.4; }
+}
+
+/* ---------- Telemóvel: acertos de leitura (revisão de 2026-12-22) ---------- */
+@media (max-width: 560px) {
+  /* 60.º Aniversário e Journal: os artigos passam a uma coluna (em duas, o texto partia a cada duas palavras) */
+  .rv-grelha__corpo { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  /* Descobrir Hotel: o botão dos cookies sobe para cima da barra de filtros, em vez de tapar o último botão */
+  .pagina-explorar .privacidade-bola { bottom: 118px; }
+}

@@ -137,8 +137,39 @@
       }
       return "claro";
     }
+    /* Leitura (2026-12-22): sobre a fotografia do topo a barra é branca, com um véu por trás;
+       fora dela ganha fundo sólido e todos os elementos ficam de uma só cor.
+       "" = topo de uma página sem fotografia (ou Descobrir hotel): continua a ver a cor por baixo. */
+    var heroTopo = document.querySelector("main .slide.landing, main .tarifas-topo");
+    var semSolida = !!document.querySelector(".explorar");
+    function estadoBarra() {
+      if (semSolida) return "";
+      if (!heroTopo) return window.scrollY > 8 ? "solida" : "";
+      var y = Math.max(4, Math.min(barra.offsetHeight / 2, window.innerHeight - 1));
+      var w = document.documentElement.clientWidth, n = 0, k = 0;
+      [0.05, 0.25, 0.5, 0.75, 0.95].forEach(function (f) {
+        var pilha = document.elementsFromPoint(w * f, y);
+        for (var i = 0; i < pilha.length; i++) {
+          var el = pilha[i];
+          if (barra.contains(el) || !el.closest("main, footer")) continue;   /* só conta o conteúdo da página (não o aviso de cookies, o menu lateral, etc.) */
+          n++; if (heroTopo.contains(el)) k++;
+          return;
+        }
+      });
+      return n && k * 2 > n ? "foto" : "solida";
+    }
     function corDaBarra() {
       if (painel && painel.classList.contains("aberto") && !document.documentElement.classList.contains("menu-fixo")) return;   /* com o menu fixo (Descobrir hotel) a barra continua a ver a cor por baixo */
+      var estado = estadoBarra();
+      barra.classList.toggle("cab--sobre-foto", estado === "foto");
+      barra.classList.toggle("cab--solida", estado === "solida");
+      if (estado) {
+        ultimaCor = "";
+        barra.classList.toggle("cab--claro", estado === "foto");
+        barra.classList.remove("cab--escuro");
+        partes.forEach(function (p) { p.classList.remove("parte--escuro", "parte--claro"); });
+        return;
+      }
       var y = Math.max(4, Math.min(barra.offsetHeight / 2, window.innerHeight - 1));
       var w = document.documentElement.clientWidth, claros = 0, n = 0;
       [0.05, 0.25, 0.5, 0.75, 0.95].forEach(function (f) { n++; if (corPorBaixo(w * f, y) === "claro") claros++; });
@@ -169,6 +200,16 @@
     window.addEventListener("resize", corDaBarra);
     window.addEventListener("load", corDaBarra);
     setTimeout(corDaBarra, 300);
+    corDaBarra();
+  }
+
+  /* Homepage (Leitura, 2026-12-22): fora do vídeo (ao chegar ao rodapé) o cabeçalho passa a sólido */
+  var cabHome = document.querySelector(".cab-home"), slideHome = document.getElementById("home");
+  if (cabHome && slideHome) {
+    var estadoHome = function () { cabHome.classList.toggle("cab--solida", slideHome.getBoundingClientRect().bottom < cabHome.offsetHeight * 0.75); };
+    window.addEventListener("scroll", estadoHome, { passive: true });
+    window.addEventListener("resize", estadoHome);
+    estadoHome();
   }
 
   /* Reservas: os separadores filtram os alojamentos (Todos / Suítes / Residências / Pacotes) */
@@ -1160,6 +1201,7 @@
 (function () {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   if (!document.querySelector(".explorar")) return;   /* só na página Descobrir hotel (decisão do utilizador, 2026-12-03) */
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;   /* Leitura (2026-12-22): desliga-se para quem pediu menos movimento no sistema */
   var NS = "http://www.w3.org/2000/svg";
   var el = document.createElement("div");
   el.className = "gaivota-cursor"; el.setAttribute("aria-hidden", "true");
@@ -1207,7 +1249,7 @@
   }
 
   var x = -100, y = -100, rx = -100, ry = -100, vx = 0, vy = 0, inclina = 0, ultimo = 0, antes = 0;   /* rx, ry: posição do rato; x, y: posição da gaivota, que o segue */
-  var SEGUE_X = 34, SEGUE_Y = 26;   /* onde a gaivota fica em relação à ponta do rato quando ele pára (ao lado, sem o tapar) */
+  var SEGUE_X = 76, SEGUE_Y = 46;   /* onde a gaivota fica em relação à ponta do rato quando ele pára (ao lado, sem o tapar) */
   var alvoLado = 1, lado = 1, vLado = 0, empurra = 0, balanco = 0, curva = 0, rumo = 0, rodar = 0;
   var pousa = 0;                               /* 0 a voar, 1 pousada (em pé) */
   var fase = 0, amp = 0.07, base = 0.5, pBase = -0.12, abre = 1, batidas = 0, planaAte = 0;
@@ -1219,6 +1261,13 @@
     x += (rx + SEGUE_X - x) * Math.min(1, dt * 5);
     y += (ry + SEGUE_Y - y) * Math.min(1, dt * 5);
     var parada = t - ultimo > 200;
+    /* Leitura (2026-12-22): nunca fica por cima de conteúdo — se o sítio onde está é texto, lista, marcador ou botão, recolhe-se */
+    if (t - viuSitio > 180) {
+      viuSitio = t;
+      var porBaixo = document.elementFromPoint(x, y);
+      aveEmConteudo = !!(porBaixo && porBaixo.closest && porBaixo.closest(CONTEUDO));
+      el.classList.toggle("em-texto", aveEmConteudo || ratoEmConteudo);
+    }
     /* pousar demora ~0,8 s, levantar voo ~0,45 s, sempre ao mesmo ritmo (a suavidade vem da curva abaixo) */
     pousa = t - ultimo > 300 ? Math.min(1, pousa + dt / 0.8) : Math.max(0, pousa - dt / 0.45);
     vx *= 0.9; vy *= 0.9;
@@ -1296,8 +1345,16 @@
     el.style.transform = "translate(" + f(x - 30) + "px," + f(y - 16.5 + bob * (1 - e)) + "px) rotate(" + f(rodar * (1 - e)) + "deg)";   /* pousada: quieta e direita */
     requestAnimationFrame(desenha);
   }
+  /* Leitura (2026-12-22): a gaivota recolhe-se sobre texto, marcadores, botões e listas; pousa uma vez e
+     fica quieta — só volta a levantar voo depois de um movimento largo do rato (não a cada pequeno ajuste) */
+  var CONTEUDO = 'a, button, input, textarea, select, label, summary, [role="button"], [contenteditable], p, li, h1, h2, h3, h4, h5, dl, table, figcaption, nav, header, footer';
+  var ratoEmConteudo = false, aveEmConteudo = false, viuSitio = 0, LARGO = 110;
   window.addEventListener("mousemove", function (e) {
-    var dx = e.clientX - rx, dy = e.clientY - ry;
+    var tg0 = e.target;
+    ratoEmConteudo = !!(tg0.closest && tg0.closest(CONTEUDO));
+    el.classList.toggle("em-texto", aveEmConteudo || ratoEmConteudo);
+    if (pousa > 0.6 && rx > -50 && Math.abs(e.clientX - rx) < LARGO && Math.abs(e.clientY - ry) < LARGO) return;   /* pousada: pequenos ajustes do rato não a levantam */
+    var dx = Math.max(-40, Math.min(40, e.clientX - rx)), dy = Math.max(-40, Math.min(40, e.clientY - ry));
     if (rx < -50) { x = e.clientX + SEGUE_X; y = e.clientY + SEGUE_Y; }   /* primeira vez: aparece já junto ao rato */
     rx = e.clientX; ry = e.clientY; ultimo = performance.now();
     vx = vx * 0.6 + dx * 0.4; vy = vy * 0.6 + dy * 0.4;
@@ -1305,8 +1362,6 @@
     empurra = empurra * 0.9 + dx;
     if (empurra > 14) alvoLado = -1; else if (empurra < -14) alvoLado = 1;
     el.classList.add("visivel");
-    var tg = e.target;
-    el.classList.toggle("em-texto", !!(tg.closest && tg.closest('textarea, [contenteditable], input:not([type="checkbox"]):not([type="radio"]):not([type="date"])')));
   }, { passive: true });
   document.addEventListener("mouseleave", function () { el.classList.remove("visivel"); });
 

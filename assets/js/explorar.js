@@ -89,7 +89,7 @@
       texto: "Uma piscina pensada para as famílias, entre o Vento e o Wellness Club, com espreguiçadeiras à volta e o pinhal por perto.",
       foto: "assets/img/our-heritage/hoje-m5.jpg" },
     { n: 15, pos: [[22.82, 18.0]], cat: "clubs", nome: "Wellness Club",
-      texto: "Thalasso, spa, wellness e soluções anti-envelhecimento: uma viagem entre o mar e os jardins do Vilalara, com uma equipa experiente e dedicada.",
+      texto: "Thalasso, spa, wellness e soluções antienvelhecimento: uma viagem entre o mar e os jardins do Vilalara, com uma equipa experiente e dedicada.",
       foto: "assets/img/clubs/wellness-club.jpg", link: "wellness.html", linkTexto: "Descobrir o Wellness" },
     { n: 16, pos: [[42.59, 26.76]], cat: "clubs", nome: "Kids Club", sub: "Multisport area",
       texto: "Um paraíso para os pequenos heróis: um ambiente seguro e supervisionado para brincar, explorar e fazer novos amigos.",

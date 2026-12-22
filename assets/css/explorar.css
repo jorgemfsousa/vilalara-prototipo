@@ -344,7 +344,7 @@
 }
 .explorar__lista li button span {
   flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
-  background: var(--tinta); color: #fff; font-size: 0.6875rem;
+  background: var(--tinta); color: #fff; font-size: 0.75rem;
 }
 .explorar__lista li button:hover { color: var(--cor-castanho-dourado); }
 
@@ -411,10 +411,10 @@
 /* lista compacta (2026-11-24): cabe toda na janela, sem scroll; os tamanhos acompanham a altura do ecrã */
 .explorar__lista--intro { padding: 0 clamp(24px, 2.6vw, 40px) 4px; }
 @media (min-width: 701px) { .explorar__painel { padding-top: calc(var(--altura-barra) - 20px); } }
-.explorar__lista--intro h3 { margin: 0 0 clamp(2px, 0.6vh, 8px); font-size: 0.6875rem; }
+.explorar__lista--intro h3 { margin: 0 0 clamp(2px, 0.6vh, 8px); font-size: 0.75rem; }
 .explorar__lista--intro ul + h3 { margin-top: clamp(4px, calc(2.6vh - 12px), 16px); padding-top: clamp(6px, calc(2.6vh - 10px), 18px); }
 .explorar__lista--intro li button { padding: clamp(1px, calc(0.9vh - 5px), 7px) 0; gap: 12px; font-size: clamp(0.8125rem, 1.6vh, 0.9375rem); }
-.explorar__lista--intro li button span { width: clamp(17px, 2.45vh, 22px); height: clamp(17px, 2.45vh, 22px); font-size: 0.625rem; }
+.explorar__lista--intro li button span { width: clamp(17px, 2.45vh, 22px); height: clamp(17px, 2.45vh, 22px); font-size: 0.75rem; }
 .explorar__lista ul[data-cat="suites"] { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
 
 /* bolha dos cookies: nesta página fica à esquerda, por cima dos filtros, para não tapar a janela lateral */
@@ -446,9 +446,9 @@
 /* texto da lista mais pequeno (2026-11-24) */
 .explorar__lista li button,
 .explorar__lista--intro li button { font-size: clamp(0.75rem, 1.4vh, 0.8125rem); }
-.explorar__lista h3 { font-size: 0.6875rem; }
+.explorar__lista h3 { font-size: 0.75rem; }
 .explorar__lista li button span,
-.explorar__lista--intro li button span { font-size: 0.6875rem; }
+.explorar__lista--intro li button span { font-size: 0.75rem; }
 /* categorias um pouco maiores e mais cheias (2026-11-24) */
 .explorar__lista h3 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.09em; }
 .explorar__lista h3 { font-size: 0.8125rem; }   /* 13px (2026-11-24) */
