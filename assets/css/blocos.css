@@ -1876,7 +1876,7 @@ html:has(.home-slides) { scroll-snap-type: y mandatory; }
   padding: clamp(110px, 12vw, 170px) var(--margem-lateral) clamp(120px, 13vw, 190px);
   background:
     linear-gradient(rgba(20, 18, 16, 0.62), rgba(20, 18, 16, 0.62)),
-    url("../img/geral/vista-aerea.jpg") center 55% / cover no-repeat,
+    url("../img/geral/vista-aerea.avif") center 55% / cover no-repeat,
     var(--cor-castanho-escuro);
   color: var(--cor-sobre-foto);
 }

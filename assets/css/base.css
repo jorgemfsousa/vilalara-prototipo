@@ -135,27 +135,3 @@ p, li, dd, dt, blockquote, label { text-wrap: pretty; }
 body { transition: opacity 260ms var(--curva); }
 html.a-saltar body { opacity: 0; transition-duration: 150ms; }
 
-/* =====================================================================
-   EXPERIÊNCIA: cursor gaivota (ratos/trackpads). Gaivota desenhada em vetor, com asas
-   articuladas que batem de forma contínua: bate ao andar, plana quando para, recolhe as asas a mergulhar.
-   Em campos de texto volta o cursor normal. Para desligar: tirar o bloco
-   "Cursor gaivota" do site.js.
-   ===================================================================== */
-/* (sem uso desde 2026-11-18: o rato fica normal e a gaivota segue-o — a classe cursor-gaivota já não é posta) */
-html.cursor-gaivota, html.cursor-gaivota * { cursor: none !important; }
-html.cursor-gaivota input:not([type="checkbox"]):not([type="radio"]):not([type="date"]),
-html.cursor-gaivota textarea, html.cursor-gaivota [contenteditable] { cursor: text !important; }
-.gaivota-cursor {
-  position: fixed; left: 0; top: 0; z-index: 10000;
-  width: 60px; height: 30px;                       /* a ponta do rato fica no corpo da gaivota */
-  pointer-events: none;
-  opacity: 0; transition: opacity 200ms;
-  will-change: transform;
-}
-.gaivota-cursor svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.gaivota-cursor path { fill: #2a2928; transition: fill 300ms ease; }
-.gaivota-cursor.clara path { fill: #fff; }   /* sobre fundos escuros fica branca */
-.gaivota-cursor .gaivota-patas { fill: none; stroke: #2a2928; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; transition: stroke 300ms ease; }   /* patas da gaivota em pé */
-.gaivota-cursor.clara .gaivota-patas { fill: none; stroke: #fff; }
-.gaivota-cursor.visivel { opacity: 1; }
-.gaivota-cursor.em-texto { opacity: 0; }
