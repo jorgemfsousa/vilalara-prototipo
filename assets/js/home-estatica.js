@@ -92,12 +92,8 @@
     html.classList.add("a-entrar");
     var espera = 450;
     if (fotos[id].faixa) {
-      var faixa = document.createElement("div");
-      faixa.className = "faixa-teste";
-      if (id === "wellness") faixa.style.background = "var(--cor-wellness-fundo)";   /* página com tema escuro */
-      document.body.appendChild(faixa);
-      faixa.animate([{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 700, delay: 250, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
-      espera = 1100;
+      window.vlFaixaEntrada(id === "wellness");   /* faixa + "Scroll" + seta, logo no clique (Wellness: tema escuro) */
+      espera = 520;
     }
     // 60.º Aniversário: a foto dá lugar ao fundo claro e o selo passa de branco a escuro, sem sair do sítio
     if (fotos[id].selo) {
@@ -119,6 +115,6 @@
     html.classList.remove("a-entrar", "a-escolher", "a-entrar-60");
     document.querySelectorAll(".hero-troca__fundo").forEach(function (f) { f.remove(); });
     Object.keys(fotos).forEach(function (k) { fotos[k].img.classList.remove("ativa"); if (fotos[k].selo) fotos[k].selo.classList.remove("ativa"); if (fotos[k].legenda) fotos[k].legenda.classList.remove("ativa"); });
-    document.querySelectorAll(".faixa-teste").forEach(function (f) { f.remove(); });
+    document.querySelectorAll(".faixa-entrada").forEach(function (f) { f.remove(); });
   });
 })();

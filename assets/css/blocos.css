@@ -1586,20 +1586,18 @@ html:has(.home-slides) { scroll-snap-type: y mandatory; }
 
 /* Chegada à página do quarto: o texto e a barra aparecem depois da foto */
 .chegada-quarto .hero-quarto__texto,
-.chegada-quarto .landing .seta-scroll,
 .chegada-quarto .cab-interior {
   opacity: 0;
   transform: translateY(16px);
 }
 .chegada-quarto .cab-interior { transform: none; }
 .chegada-quarto.chegou .hero-quarto__texto,
-.chegada-quarto.chegou .landing .seta-scroll,
 .chegada-quarto.chegou .cab-interior {
   opacity: 1;
   transform: none;
-  transition: opacity 900ms var(--curva) 150ms, transform 900ms var(--curva) 150ms;
+  transition: opacity 600ms var(--curva), transform 600ms var(--curva);
 }
-.chegada-quarto.chegou .landing .seta-scroll { transition-delay: 500ms; animation-delay: 1.4s; }
+/* (2026-12-23) a seta já não espera: vem com a faixa e está à vista desde o início */
 /* o título do hero está centrado com translate(-50%, -50%): a entrada mantém essa centragem */
 .chegada-quarto .hero-quarto__texto { transform: translate(-50%, calc(-50% + 16px)); }
 .chegada-quarto.chegou .hero-quarto__texto { transform: translate(-50%, -50%); }

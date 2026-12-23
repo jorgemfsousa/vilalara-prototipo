@@ -156,7 +156,10 @@
           return;
         }
       });
-      return n && k * 2 > n ? "foto" : "solida";
+      /* (2026-12-23) enquanto o browser faz a passagem entre páginas, elementsFromPoint não devolve nada:
+         a barra ficava branca no topo. Nesse caso decide-se pela posição do scroll. */
+      if (!n) return window.scrollY + y < heroTopo.offsetHeight ? "foto" : "solida";
+      return k * 2 > n ? "foto" : "solida";
     }
     function corDaBarra() {
       if (painel && painel.classList.contains("aberto") && !document.documentElement.classList.contains("menu-fixo")) return;   /* com o menu fixo (Descobrir hotel) a barra continua a ver a cor por baixo */
@@ -197,10 +200,13 @@
       if (pedidoCor) return; pedidoCor = true;
       // (2026-12-22) uma leitura a cada 80 ms chega: a leitura obriga o browser a medir a página e, feita
       // a cada fotograma, fazia o scroll engasgar
-      setTimeout(function () { requestAnimationFrame(function () { corDaBarra(); pedidoCor = false; }); }, 80);
+      // (2026-12-23) sem requestAnimationFrame: se o browser atrasasse o fotograma, a barra ficava presa na cor antiga
+      setTimeout(function () { pedidoCor = false; corDaBarra(); }, 80);
     }, { passive: true });
+    window.addEventListener("scrollend", corDaBarra);
     window.addEventListener("resize", corDaBarra);
     window.addEventListener("load", corDaBarra);
+    window.addEventListener("vl-entrada-fim", corDaBarra);   /* fim da passagem entre páginas (entrada.js) */
     setTimeout(corDaBarra, 300);
     corDaBarra();
   }
@@ -495,6 +501,17 @@
     if (temFimDeScroll) window.addEventListener("scrollend", imantar);
   });
 
+  /* Faixa branca com "Scroll" e a seta, igual à do banner das páginas: sobe já na página de partida,
+     por isso a seta está à vista desde o clique e não só quando a página nova abre (2026-12-23) */
+  window.vlFaixaEntrada = function (escura) {
+    var f = document.createElement("div");
+    f.className = "faixa-entrada landing--com-faixa" + (escura ? " faixa-entrada--escura" : "");
+    f.setAttribute("aria-hidden", "true");
+    f.innerHTML = '<span class="seta-scroll"><svg viewBox="0 0 14 32" fill="none" stroke="currentColor" stroke-width="1"><path d="M7 0v31M1 25l6 6 6-6"/></svg></span>';
+    document.body.appendChild(f);
+    return f;
+  };
+
   /* ---------- 2d-bis. Botão "Ver suíte"/"Ver restaurante" → a foto cresce até ao ecrã inteiro e abre o quarto ---------- */
   document.querySelectorAll("a[data-abre-quarto]").forEach(function (a) {
     a.addEventListener("click", function (e) {
@@ -538,7 +555,10 @@
 
       // o resto da página desaparece enquanto a foto cresce, num só movimento contínuo (sem "pulso"
       // antes: a foto aumentava, voltava atrás e só depois crescia); no fim, pausa curta e muda de página
-      var duracao = 1500, pausa = 300, curva = "cubic-bezier(0.65, 0, 0.35, 1)";
+      var duracao = 1150, pausa = 60, curva = "cubic-bezier(0.65, 0, 0.35, 1)";
+      // a foto acaba com o mesmo escurecimento do banner da página (leitura.css), para não mudar de tom ao abrir
+      var brilho = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--leitura-brilho")) || 1;
+      setTimeout(function () { window.vlFaixaEntrada(false); }, duracao - 450);
       crescer();
       function crescer() {
       caixa.animate([
@@ -547,14 +567,14 @@
       ], { duration: duracao, easing: curva, fill: "forwards" });
       // no fim, a foto fica com o mesmo enquadramento do hero da página do quarto
       copia.animate([
-        { height: "100%", objectPosition: origem },
-        { height: "114%", objectPosition: foco }
+        { height: "100%", objectPosition: origem, filter: "brightness(1)" },
+        { height: "114%", objectPosition: foco, filter: "brightness(" + brilho + ")" }
       ], { duration: duracao, easing: curva, fill: "forwards" });
       if (copiaHero) copiaHero.animate([
-        { height: "100%", objectPosition: origem, opacity: 0 },
+        { height: "100%", objectPosition: origem, opacity: 0, filter: "brightness(1)" },
         { opacity: 0, offset: 0.15 },
         { opacity: 1, offset: 0.7 },
-        { height: "114%", objectPosition: foco, opacity: 1 }
+        { height: "114%", objectPosition: foco, opacity: 1, filter: "brightness(" + brilho + ")" }
       ], { duration: duracao, easing: curva, fill: "forwards" });
       var anim = veu.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duracao, easing: curva, fill: "forwards" });
       anim.onfinish = function () {
@@ -576,7 +596,7 @@
   window.addEventListener("pageshow", function (e) {
     if (!e.persisted) return;
     document.documentElement.classList.remove("a-abrir-quarto");
-    document.querySelectorAll(".zoom-foto").forEach(function (z) { z.remove(); });
+    document.querySelectorAll(".zoom-foto, .faixa-entrada").forEach(function (z) { z.remove(); });
   });
 
   /* ---------- 2d-ter. Áreas do Wellness: cada área ajusta-se ao ecrã e bloqueia (como a home) ----------
